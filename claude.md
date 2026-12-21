@@ -1,7 +1,7 @@
 # Repères du site ROB3
 
 ## Organisation et adresses
-- Le dépôt `site_rob` sert `rob.youssefjemai.fr` avec GitHub Pages (workflow `.github/workflows/pages.yml`).
+- Le dépôt `robot_modulaire` sert `rob.youssefjemai.fr` avec GitHub Pages (workflow `.github/workflows/pages.yml`).
 - La page du robot est `robot_modulaire/index.html`, accessible à `/robot_modulaire/`.
 - Les rapports sont dans `robot_modulaire/seance2/` à `seance7/`, soit `/robot_modulaire/seance2/`, etc.
 - Le site personnel est séparé et doit être publié depuis le dépôt GitHub Pages `youssefJ2005.github.io` sur `youssefjemai.fr`.
@@ -23,7 +23,7 @@
 - Respecter `prefers-reduced-motion` et ne pas dépendre d’une image décorative pour expliquer une fonction.
 
 ## Publication
-1. Copier le contenu du site dans le dépôt `site_rob` sans y ajouter le dossier de projet privé.
+1. Copier le contenu du site dans le dépôt `robot_modulaire` sans y ajouter le dossier de projet privé.
 2. Conserver le workflow GitHub Pages dans `.github/workflows/pages.yml`.
 3. Dans Settings → Pages, définir le domaine `rob.youssefjemai.fr`.
 4. Dans OVH, créer le CNAME `rob` → `youssefj2005.github.io` et conserver les enregistrements mail du domaine.
