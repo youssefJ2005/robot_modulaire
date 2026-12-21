@@ -1,25 +1,12 @@
-# ROB3 — site de présentation
+# ROB3 — site du robot modulaire
 
-Site vitrine statique en français pour présenter le projet de robot modulaire, ses séances, ses photographies et les modèles 3D déjà conçus. Il ne nécessite ni serveur applicatif, ni dépendance à installer.
+Site de présentation et carnet de bord. Le contenu robotique publié est repris des fichiers de `projet_ROB3/`.
 
-## Prévisualiser
+- Adresse prévue : `https://rob.youssefjemai.fr/robot_modulaire/`
+- Séances : `/robot_modulaire/seance2/` à `/robot_modulaire/seance7/`
+- Photos source : `robot_modulaire/assets/photos/`
+- Modèles OBJ/MTL : `robot_modulaire/assets/modeles/`
+- Règles éditoriales et notes de déploiement : [`claude.md`](claude.md)
+- GitHub Pages est déployé par `.github/workflows/pages.yml`.
 
-Ouvrir `index.html` dans un navigateur. Les polices utilisent Google Fonts ; le site reste lisible si elles ne chargent pas.
-
-## Publier avec GitHub Pages
-
-1. Créer un dépôt GitHub vide.
-2. Copier le contenu de `site_rob3` à la racine du dépôt.
-3. Dans **Settings → Pages**, choisir **GitHub Actions** comme source.
-4. Envoyer les fichiers sur la branche `main`. Le workflow `.github/workflows/pages.yml` publiera le site.
-
-Le site est autonome et n’embarque aucun code de commande du robot, donnée privée ou identifiant d’accès.
-
-## Contenu
-
-- `index.html` : accueil, modèles 3D à télécharger, séances 2 à 7, galerie photo et contact.
-- `styles.css` : mise en page responsive.
-- `script.js` : initialisation légère côté navigateur.
-- `assets/` : photos/captures des séances et fichiers de modèles OBJ, MTL et 3MF.
-
-Pour actualiser l’avancement, modifier les textes du carnet dans `index.html` après avoir vérifié le rapport de séance correspondant.
+Les OBJ sont rendus interactivement avec Three.js/OrbitControls chargés depuis jsDelivr. Les rapports complets sont chargés depuis les fichiers Markdown source via Marked.
