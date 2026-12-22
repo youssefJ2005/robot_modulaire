@@ -22,3 +22,18 @@ document.querySelectorAll('.gallery img, .report-photos img').forEach(image => {
   image.addEventListener('click', open);
   image.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
 });
+
+// Scroll reveals are progressive enhancement: without observation, nothing is hidden.
+const revealTargets = document.querySelectorAll('.hero, .section-head, .model-info, .card, .photo, .session-steps, .story-card, .result, .report-photos, .pager');
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  revealTargets.forEach((element, index) => {
+    element.classList.add('reveal-on-scroll');
+    element.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 60}ms`);
+  });
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+  revealTargets.forEach(element => revealObserver.observe(element));
+}
