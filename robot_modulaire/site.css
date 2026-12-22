@@ -36,3 +36,8 @@ button:active,a:active{transform:translateY(0) scale(.97);transition-duration:90
 @media(max-width:767px){.card-action{font-size:16px}.card-link{min-height:190px}}
 
 @media(max-width:767px){.reveal-on-scroll{transform:translateY(8px);transition-duration:280ms;transition-delay:0ms!important}}
+
+.words-ready .word-reveal{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity 360ms ease,transform 360ms cubic-bezier(.22,1,.36,1);transition-delay:var(--word-delay,0ms)}.words-ready.is-visible .word-reveal{opacity:1;transform:translateY(0)}
+.step-card.reveal-on-scroll{transition-delay:var(--reveal-delay,0ms)}
+@media(max-width:767px){.words-ready .word-reveal{transform:translateY(5px);transition-duration:260ms;transition-delay:calc(var(--word-delay,0ms)/2)}}
+@media(prefers-reduced-motion:reduce){.words-ready .word-reveal{opacity:1;transform:none;transition:none}}
