@@ -21,7 +21,8 @@
 ## Interface
 - Palette gris charbon et niveaux de gris plus clairs; éviter un fond noir presque pur.
 - Garder les photos dans leurs couleurs d’origine.
-- Le module principal s’ouvre de face dans la visionneuse 3D; rotation et zoom restent possibles.
+- Dans la visionneuse 3D, la vue Face du module principal montre le côté où se pose l’écran; celle de la pièce de liaison montre les rails en T. Proposer aussi Dessus et Droite, puis laisser rotation et zoom libres.
+- Les séances peuvent comporter un fil d’étapes repliables et une progression visible; garder les photos accessibles en grand format au clic.
 - Garder navigation visible, libellés simples, focus clavier et commandes adaptées au téléphone.
 - Respecter `prefers-reduced-motion`.
 
@@ -34,5 +35,6 @@
 ## Modifications de cette version
 - Résumés de séances simplifiés et illustrés, sans tableaux techniques d’origine.
 - Fond gris charbon éclairci et photos conservées en couleur.
-- Modèle principal orienté de face au chargement.
+- Modèle principal orienté sur le côté écran au chargement; la liaison s’ouvre sur ses rails en T. Les trois angles Face, Dessus et Droite sont accessibles pour chaque modèle.
+- Chaque page de séance comprend un parcours d’étapes repliables et une barre d’avancement; ses photos peuvent s’ouvrir en grand format.
 - Site personnel repensé en pages Accueil, Parcours, Projets et Contact avec menu mobile.
