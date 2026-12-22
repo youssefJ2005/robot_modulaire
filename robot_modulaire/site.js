@@ -1,2 +1,1 @@
 document.documentElement.classList.add('js-ready');
-for(const article of document.querySelectorAll('[data-report]')){const path=article.dataset.report;fetch(path).then(r=>{if(!r.ok)throw Error('Rapport indisponible');return r.text()}).then(md=>{if(window.marked){marked.setOptions({breaks:false,gfm:true});article.innerHTML=marked.parse(md)}else article.textContent=md}).catch(()=>{article.innerHTML='<p>Le rapport complet n’a pas pu être chargé. <a href="'+path+'">Ouvrir le fichier source</a>.</p>'})}
