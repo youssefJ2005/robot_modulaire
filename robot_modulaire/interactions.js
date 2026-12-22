@@ -37,3 +37,6 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
   revealTargets.forEach(element => revealObserver.observe(element));
 }
+
+const robotHeroItems = document.querySelectorAll('.hero .eyebrow, .hero h1, .hero .lede, .hero .actions, .hero .stats');
+robotHeroItems.forEach((element, index) => { element.classList.add('hero-stagger'); element.style.setProperty('--stagger', `${index * 75}ms`); });

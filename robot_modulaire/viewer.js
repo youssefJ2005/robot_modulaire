@@ -6,7 +6,6 @@ const host = document.querySelector('#viewer');
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#353535');
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 5000);
-const idleClock = new THREE.Clock();
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -122,6 +121,6 @@ document.querySelectorAll('[data-model]').forEach(button => button.addEventListe
 }));
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
 document.querySelector('#fullscreen').addEventListener('click', () => host.requestFullscreen?.());
-function frame() { requestAnimationFrame(frame); controls.update(); group.position.y = Math.sin(idleClock.elapsedTime * 0.55) * 1.2; renderer.render(scene, camera); }
+function frame() { requestAnimationFrame(frame); controls.update(); renderer.render(scene, camera); }
 loadModel();
 frame();

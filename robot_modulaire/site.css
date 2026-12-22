@@ -13,3 +13,16 @@
 .button,.card,.photo,.model-info,.story-card,.result,.pager a{transition:transform .24s ease,border-color .24s ease,background-color .24s ease,box-shadow .24s ease}.button:hover,.pager a:hover{transform:translateY(-2px)}.card:hover{transform:translateY(-4px);border-color:#888;box-shadow:0 14px 32px #0002}.reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .62s ease,transform .62s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}@keyframes viewer-breathe{from{box-shadow:0 0 0 #fff0}to{box-shadow:0 18px 55px #fff0}}
 @media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}.button,.card,.photo,.model-info,.story-card,.result,.pager a{transition:none}}
 @media(max-width:760px){.viewer-ui{max-width:calc(100% - 20px);left:10px;right:10px;top:10px;justify-content:flex-end;flex-wrap:wrap}.viewer-label{top:auto;bottom:42px}.viewer-hint{font-size:9px}}
+
+/* Button sizing and tactile states stay consistent across viewer and navigation. */
+html{overflow-x:clip}body{overflow-x:clip}button,.button,.model-tabs button,.view-button,.downloads a,.pager a,.card a{touch-action:manipulation}
+.viewer-ui button,.model-tabs button,.button,.downloads a,.pager a{min-height:44px;font-size:15px;font-weight:600;padding:10px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
+.card a{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:500}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+button:active,a:active{transform:translateY(0) scale(.97);transition-duration:90ms}
+@media(hover:hover) and (pointer:fine){.viewer-ui button:hover,.model-tabs button:hover,.button:hover,.downloads a:hover,.pager a:hover,.card a:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 20px rgba(0,0,0,.14);transition:transform 180ms cubic-bezier(.22,1,.36,1),background-color 180ms,border-color 180ms,box-shadow 180ms}.card a:hover{opacity:.84}}
+.viewer-ui button[aria-pressed="true"],.model-tabs button[aria-pressed="true"]{font-weight:700;border-bottom:3px solid currentColor}
+@media(min-width:768px) and (max-width:1023px){.wrap{width:92%}.viewer-grid{grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr)}.viewer{height:440px}.cards{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:767px){.viewer-ui{gap:6px}.viewer-ui button,.model-tabs button,.button,.downloads a,.pager a{min-height:48px;font-size:16px;padding:12px 20px}.actions .button{width:100%}.model-tabs{display:grid;grid-template-columns:1fr 1fr}.model-tabs button{width:100%}.pager a{flex:1;text-align:center}.downloads a{width:100%}}
+@media(prefers-reduced-motion:reduce){.view-button,.step-card,.report-photos figure img,.gallery .photo img,.button,.card,.photo,.model-info,.story-card,.result,.pager a{transition:none}}
+@view-transition{navigation:auto}
