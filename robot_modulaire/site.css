@@ -26,3 +26,13 @@ button:active,a:active{transform:translateY(0) scale(.97);transition-duration:90
 @media(max-width:767px){.viewer-ui{gap:6px}.viewer-ui button,.model-tabs button,.button,.downloads a,.pager a{min-height:48px;font-size:16px;padding:12px 20px}.actions .button{width:100%}.model-tabs{display:grid;grid-template-columns:1fr 1fr}.model-tabs button{width:100%}.pager a{flex:1;text-align:center}.downloads a{width:100%}}
 @media(prefers-reduced-motion:reduce){.view-button,.step-card,.report-photos figure img,.gallery .photo img,.button,.card,.photo,.model-info,.story-card,.result,.pager a{transition:none}}
 @view-transition{navigation:auto}
+
+/* Liquid glass is limited to the single sticky navigation surface. */
+.bar{background:transparent;transition:background-color 180ms ease,box-shadow 180ms ease,border-color 180ms ease}
+.bar.is-scrolled{background:rgba(37,37,37,.78);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.1),0 8px 22px rgba(0,0,0,.16)}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.bar,.bar.is-scrolled{background:#252525;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}}
+.card-link{position:relative;display:flex;cursor:pointer;color:inherit}.card-link:hover{color:#fff}.card-action{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:17px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.card-link:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.card-link:hover{transform:translateY(-3px) scale(1.01);border-color:#aaa;box-shadow:0 8px 20px rgba(0,0,0,.14)}}
+@media(max-width:767px){.card-action{font-size:16px}.card-link{min-height:190px}}
+
+@media(max-width:767px){.reveal-on-scroll{transform:translateY(8px);transition-duration:280ms;transition-delay:0ms!important}}
