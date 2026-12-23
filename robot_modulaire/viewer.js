@@ -99,6 +99,19 @@ function showView(view) {
   });
 }
 
+// Once the piece is turned by hand, no preset view is active any more.
+let dragStart = null;
+controls.addEventListener('start', () => { dragStart = [controls.getAzimuthalAngle(), controls.getPolarAngle()]; });
+controls.addEventListener('end', () => { dragStart = null; });
+controls.addEventListener('change', () => {
+  if (!dragStart || !currentView) return;
+  const moved = Math.abs(controls.getAzimuthalAngle() - dragStart[0]) + Math.abs(controls.getPolarAngle() - dragStart[1]);
+  if (moved < 0.02) return;
+  currentView = null;
+  document.querySelector('.viewer-label').textContent = `${data[current].title.toUpperCase()} · VUE LIBRE`;
+  document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', 'false'));
+});
+
 function clearModel() {
   for (const object of [...group.children]) {
     group.remove(object);
@@ -157,7 +170,7 @@ fullscreenButton.addEventListener('click', () => {
 });
 document.addEventListener('fullscreenchange', () => {
   fullscreenButton.textContent = document.fullscreenElement ? 'Quitter' : 'Plein écran';
-  requestAnimationFrame(() => { resize(); showView(currentView); });
+  requestAnimationFrame(() => { resize(); if (currentView) showView(currentView); });
 });
 function frame(time) {
   controls.update();

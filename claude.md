@@ -40,3 +40,4 @@
 - Site personnel repensé en pages Accueil, Parcours, Projets et Contact avec menu mobile.
 - 23/12 : modèles 3D redressés (les OBJ ont l’axe Z vers le haut), centrés et cadrés; boutons sortis de l’image; la molette zoome seulement après un clic.
 - 23/12 : titres visibles sous la barre fixe, textes agrandis, vouvoiement partout, flèches cohérentes (→ interne, ↗ autre site, ↓ téléchargement ou plus bas).
+- 23/12 : chaque photo garde `width` et `height` dans le HTML pour que la page ne saute pas; la visionneuse affiche « Vue libre » après une rotation à la main.
