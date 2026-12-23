@@ -38,3 +38,5 @@
 - Modèle principal orienté sur le côté écran au chargement; la liaison s’ouvre sur ses rails en T. Les trois angles Face, Dessus et Droite sont accessibles pour chaque modèle.
 - Chaque page de séance comprend un parcours d’étapes repliables et une barre d’avancement; ses photos peuvent s’ouvrir en grand format.
 - Site personnel repensé en pages Accueil, Parcours, Projets et Contact avec menu mobile.
+- 23/12 : modèles 3D redressés (les OBJ ont l’axe Z vers le haut), centrés et cadrés; boutons sortis de l’image; la molette zoome seulement après un clic.
+- 23/12 : titres visibles sous la barre fixe, textes agrandis, vouvoiement partout, flèches cohérentes (→ interne, ↗ autre site, ↓ téléchargement ou plus bas).
