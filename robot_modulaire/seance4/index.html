@@ -4,42 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#252525">
-<meta name="description" content="La séance sert à répartir les composants entre les cartes du robot et à préparer une caméra qui pourra regarder dans plusieurs directions.">
+<meta name="description" content="Choix des composants et idée d’un support mobile.">
 <title>Séance 4 — Organiser l’électronique et la caméra | Robot modulaire ROB3</title>
 <link rel="canonical" href="https://rob.youssefjemai.fr/robot_modulaire/seance4/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Séance 4 — Organiser l’électronique et la caméra">
-<meta property="og:description" content="La séance sert à répartir les composants entre les cartes du robot et à préparer une caméra qui pourra regarder dans plusieurs directions.">
+<meta property="og:description" content="Choix des composants et idée d’un support mobile.">
 <meta property="og:url" content="https://rob.youssefjemai.fr/robot_modulaire/seance4/">
 <meta property="og:image" content="https://rob.youssefjemai.fr/robot_modulaire/assets/photos/seance4_cablage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icone.svg">
-<link rel="stylesheet" href="../site.css">
-<script defer src="../interactions.js"></script>
+<link rel="stylesheet" href="../site.css?v=e9953137">
+<script defer src="../interactions.js?v=7eb27bfc"></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="bar"><a class="logo" href="../">ROB3 <span>LE ROBOT MODULAIRE</span></a><nav aria-label="Navigation principale"><a href="../#robot">Le robot</a><a href="../#modeles">3D</a><a href="../#seances">Séances</a><a class="nav-large" href="../#photos">Photos</a><a href="https://youssefjemai.fr/">Youssef</a></nav></header>
 <main id="contenu" class="report">
 <a class="back" href="../#seances">← Toutes les séances</a>
-<p class="eyebrow">SÉANCE 04 · 24 novembre 2026</p>
-<h1>Organiser l’électronique et la caméra</h1>
-<p class="lede">La séance sert à répartir les composants entre les cartes du robot et à préparer une caméra qui pourra regarder dans plusieurs directions.</p>
 <nav class="session-nav" aria-label="Choisir une séance"><span>Séances</span><a href="../seance2/" aria-label="Séance 2">2</a><a href="../seance3/" aria-label="Séance 3">3</a><a href="../seance4/" aria-current=page aria-label="Séance 4">4</a><a href="../seance5/" aria-label="Séance 5">5</a><a href="../seance6/" aria-label="Séance 6">6</a><a href="../seance7/" aria-label="Séance 7">7</a></nav>
-<section class="session-steps" aria-label="Les étapes de la séance"><div class="steps-heading"><span class="eyebrow">LE FIL DE LA SÉANCE</span></div><div class="step-grid">
-<details class="step-card" open><summary><span class="step-number">01</span><span>Répartir les rôles</span><span class="step-toggle" aria-hidden="true">+</span></summary><p>La Raspberry Pi gère la caméra et l’interface ; les cartes Arduino s’occupent des capteurs et moteurs.</p></details>
-<details class="step-card" open><summary><span class="step-number">02</span><span>Dessiner le mouvement</span><span class="step-toggle" aria-hidden="true">+</span></summary><p>Deux petits servomoteurs doivent orienter la caméra dans deux directions.</p></details>
-<details class="step-card" open><summary><span class="step-number">03</span><span>Prévoir le pilotage</span><span class="step-toggle" aria-hidden="true">+</span></summary><p>Un joystick sur le téléphone doit permettre de diriger la caméra. Les pièces sont encore à fabriquer.</p></details>
-</div></section>
-<div class="story-grid"><section class="story-card"><h2>Ce que j’ai fait</h2><ul><li>J’ai organisé le rôle des cartes : la Raspberry Pi pour la caméra et l’interface, les Arduino pour les capteurs et les moteurs.</li><li>J’ai pris les mesures de plusieurs composants afin d’adapter les pièces du robot.</li><li>J’ai dessiné le principe d’un support caméra commandé par deux petits servomoteurs.</li><li>J’ai remplacé le curseur de la télécommande par un joystick à l’écran pour orienter la caméra.</li></ul></section><section class="story-card"><h2>Le résultat</h2><p>Le principe du support caméra et sa commande sont définis. Les pièces doivent encore être modélisées, fabriquées puis essayées sur le robot.</p></section></div>
-<aside class="result"><strong>La suite</strong><p>Modéliser le support et adapter le module principal à la taille des cartes et des composants.</p></aside>
-<section class="report-photos" aria-label="Photos de la séance">
-<figure><img width="2000" height="1638" loading="lazy" src="../assets/photos/seance4_cablage.jpg" alt="Vue d’ensemble des composants et de leur câblage"><figcaption>Vue d’ensemble des composants et de leur câblage</figcaption></figure>
-<figure><img width="2000" height="1413" loading="lazy" src="../assets/photos/seance4_support_camera_planche1.jpg" alt="Premier plan du support caméra"><figcaption>Premier plan du support caméra</figcaption></figure>
-<figure><img width="2000" height="1413" loading="lazy" src="../assets/photos/seance4_support_camera_planche2.jpg" alt="Détail des pièces du support"><figcaption>Détail des pièces du support</figcaption></figure>
-<figure><img width="740" height="540" loading="lazy" src="../assets/photos/seance4_stick_camera.jpg" alt="Joystick de la télécommande pour orienter la caméra"><figcaption>Joystick de la télécommande pour orienter la caméra</figcaption></figure>
-</section>
+<h1>Rapport de la séance 4</h1>
+<p class="report-title">Organiser l’électronique et la caméra</p>
+<details class="toc"><summary>Sommaire</summary><ul><li><a href="#1-objectif-de-la-seance">1. Objectif de la séance</a></li><li><a href="#2-composants">2. Composants</a></li><li><a href="#3-cablage">3. Câblage</a></li><li><a href="#4-conception-du-mecanisme">4. Conception du mécanisme</a></li><li><a href="#5-dimensions-des-composants-pour-modifier-le-module-principal">5. Dimensions des composants (pour modifier le module principal)</a></li><li><a href="#6-lien-avec-le-logiciel-stick-analogique-pour-la-camera">6. Lien avec le logiciel : stick analogique pour la caméra</a></li></ul></details>
+<article class="md">
+<p><strong>Projet :</strong> Robot modulaire à modules interchangeables<br><strong>Auteur :</strong> Youssef JEMAI<br><strong>Date :</strong> 24 novembre 2026</p>
+<h2 id="1-objectif-de-la-seance">1. Objectif de la séance</h2>
+<ul><li><strong>Câbler</strong> les premiers composants sur les cartes : 4 ultrasons, 4 photorésistances, caméra et ses 2 servomoteurs, 4 moteurs des roues omnidirectionnelles et microphone I2S, avec la liaison entre la Raspberry Pi 5 et les deux Arduino.</li><li>Établir la <strong>première fiche technique</strong> du <strong>support de la caméra</strong>, un mécanisme orientable à deux servomoteurs.</li><li>Relever les <strong>dimensions des composants</strong> pour modifier ensuite le module principal.</li><li>Ajouter dans la <strong>télécommande</strong> un <strong>stick analogique</strong> pour orienter la caméra.</li></ul>
+<hr>
+<h2 id="2-composants">2. Composants</h2>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Composant</th><th scope="col">Rôle</th><th scope="col">Remarque</th></tr></thead><tbody><tr><td>Raspberry Pi 5</td><td>IA, serveur web, caméra, micro</td><td>Reliée aux deux Arduino par USB</td></tr><tr><td>Arduino Mega</td><td>Lecture des capteurs</td><td>4 ultrasons + 4 LDR pour l'instant</td></tr><tr><td>Arduino Uno</td><td>Pilotage des actionneurs</td><td>2 servos de la caméra + 4 moteurs des roues</td></tr><tr><td>4 ultrasons HC-SR04</td><td>Distance aux obstacles</td><td>Déjà testés en séance 3</td></tr><tr><td>4 photorésistances (LDR) + 4 résistances 10 kΩ</td><td>Mesure de la lumière</td><td>Entrées analogiques</td></tr><tr><td>Camera Module 3</td><td>Image pour YOLO et la télécommande</td><td>Nappe CSI vers la Raspberry Pi</td></tr><tr><td>2 servomoteurs 9 g (SG90)</td><td>Orientation de la caméra (gauche / droite, haut / bas)</td><td>Alimentation 5 V séparée</td></tr><tr><td>4 moteurs</td><td>Rotation des 4 roues omnidirectionnelles</td><td>Branchés directement sur l'Arduino Uno pour l'instant</td></tr><tr><td>Microphone I2S</td><td>Commande vocale (Vosk)</td><td>Branché sur les broches GPIO de la Raspberry Pi</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-cablage">3. Câblage</h2>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:757px"><img width="2000" height="1638" loading="lazy" src="../assets/photos/seance4_cablage.jpg" alt="Schéma de câblage : Raspberry Pi 5, Arduino Mega, Arduino Uno, capteurs, caméra, servos, moteurs et micro I2S"></div></div></figure>
+<h3 id="repartition-entre-les-cartes">Répartition entre les cartes</h3>
+<ul><li><strong>Raspberry Pi 5 :</strong> caméra, micro, YOLO et serveur web. Elle est reliée aux deux Arduino par <strong>câble USB</strong>, qui sert à la fois d'alimentation et de liaison série.</li><li><strong>Arduino Mega :</strong> les capteurs, car elle a beaucoup de broches.</li><li><strong>Arduino Uno :</strong> les actionneurs (servos de la caméra et moteurs des roues).</li><li>Les deux Arduino ne se parlent pas directement : tout passe par la Raspberry Pi.</li></ul>
+<h3 id="arduino-mega-ultrasons-et-photoresistances">Arduino Mega : ultrasons et photorésistances</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Composant</th><th scope="col">Broche du composant</th><th scope="col">Type de broche sur la carte</th></tr></thead><tbody><tr><td>Ultrasons (×4)</td><td>VCC</td><td>5 V</td></tr><tr><td></td><td>GND</td><td>GND</td></tr><tr><td></td><td>Trig</td><td>digital (sortie)</td></tr><tr><td></td><td>Echo</td><td>digital (entrée)</td></tr><tr><td>Photorésistances (×4)</td><td>une patte</td><td>5 V</td></tr><tr><td></td><td>autre patte, avec une résistance 10 kΩ vers GND</td><td>analogique</td></tr></tbody></table></div>
+<p>Plus il y a de lumière, plus la résistance de la LDR baisse et plus la valeur lue sur l'entrée analogique monte (de 0 à 1023).</p>
+<h3 id="arduino-uno-servos-de-la-camera-et-moteurs-des-roues">Arduino Uno : servos de la caméra et moteurs des roues</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Composant</th><th scope="col">Broche du composant</th><th scope="col">Type de broche</th></tr></thead><tbody><tr><td>Servos (×2)</td><td>signal</td><td>digital PWM de la Uno</td></tr><tr><td></td><td>+ (rouge)</td><td>5 V d'une <strong>alimentation externe</strong></td></tr><tr><td></td><td>− (marron / noir)</td><td>GND de l'alimentation externe, <strong>relié au GND de la Uno</strong></td></tr><tr><td>Moteurs des roues (×4)</td><td>commande</td><td>digital PWM de la Uno (une par moteur)</td></tr><tr><td></td><td>retour</td><td>GND de la Uno</td></tr></tbody></table></div>
+<ul><li>Les servos consomment trop de courant au démarrage pour être alimentés par l'Arduino : ils ont leur propre alimentation 5 V (régulateur depuis la batterie).</li><li>La masse doit être <strong>commune</strong> à cette alimentation et à l'Arduino, sinon le signal des servos n'est pas compris.</li><li>Les 4 moteurs des roues sont pour l'instant <strong>branchés directement</strong> sur l'Arduino Uno.</li></ul>
+<h3 id="raspberry-pi-5-camera-et-microphone-i2s">Raspberry Pi 5 : caméra et microphone I2S</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Composant</th><th scope="col">Broche du composant</th><th scope="col">Type de broche sur la Raspberry Pi</th></tr></thead><tbody><tr><td>Camera Module 3</td><td>nappe 15 broches</td><td>port caméra 22 broches, par une <strong>nappe adaptatrice 22 → 15</strong></td></tr><tr><td>Microphone I2S</td><td>VDD</td><td>3,3 V (pas 5 V)</td></tr><tr><td></td><td>GND</td><td>GND</td></tr><tr><td></td><td>L/R</td><td>GND (le micro envoie sur le canal gauche)</td></tr><tr><td></td><td>SCK (horloge)</td><td>GPIO, fonction I2S</td></tr><tr><td></td><td>WS (choix du canal)</td><td>GPIO, fonction I2S</td></tr><tr><td></td><td>SD (données)</td><td>GPIO, fonction I2S (entrée de données)</td></tr></tbody></table></div>
+<p>La nappe adaptatrice doit être assez longue pour suivre les rotations du support caméra.</p>
+<hr>
+<h2 id="4-conception-du-mecanisme">4. Conception du mécanisme</h2>
+<p>Cette partie présente la <strong>première fiche technique</strong> du support caméra. La <strong>modélisation dans Fusion 360 n'est pas encore prête</strong> : elle sera faite à partir de ces planches.</p>
+<p>Le support utilise <strong>2 servos 9 g (SG90)</strong> et la <strong>Camera Module 3</strong>. Une première version avec une pièce en U et un pivot a été écartée au profit d'une <strong>version compacte</strong>, qui consomme environ 4 fois moins de PLA (≈ 2,8 cm³ au lieu de ≈ 12,6 cm³) et qui est 20 mm moins haute.</p>
+<h3 id="principe">Principe</h3>
+<ul><li>Le <strong>servo 1</strong> (gauche / droite) est encastré dans le haut du module principal, axe vers le haut.</li><li>La <strong>pièce A (berceau)</strong> est vissée sur le palonnier du servo 1. Le <strong>servo 2</strong> (haut / bas) y est couché : il traverse la fenêtre de la paroi et ses pattes y sont vissées.</li><li>La <strong>pièce B (équerre)</strong> est vissée sur le palonnier du servo 2. La caméra est vissée sur ses 4 bossages (vis M2 + écrous). Elle est tenue d'un seul côté, ce qui suffit car elle ne pèse qu'environ 4 g.</li><li>Débattement : servo 1 de 0 à 180°, servo 2 de 45° à 135°.</li></ul>
+<h3 id="fiche-technique">Fiche technique</h3>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:760px"><img width="2000" height="1413" loading="lazy" src="../assets/photos/seance4_support_camera_planche1.jpg" alt="Planche 1 : assemblage du support caméra compact (3 vues, nomenclature)"></div></div></figure>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:760px"><img width="2000" height="1413" loading="lazy" src="../assets/photos/seance4_support_camera_planche2.jpg" alt="Planche 2 : pièce A, berceau du servo 2 (3 vues cotées, jeux)"></div></div></figure>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:760px"><img width="2000" height="1413" loading="lazy" src="../assets/photos/seance4_support_camera_planche3.jpg" alt="Planche 3 : pièce B, équerre de la caméra (3 vues cotées, jeux)"></div></div></figure>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:760px"><img width="2000" height="1413" loading="lazy" src="../assets/photos/seance4_support_camera_planche4.jpg" alt="Planche 4 : composants du commerce, servo SG90 et Camera Module 3"></div></div></figure>
+<h3 id="jeux-pris-en-compte">Jeux pris en compte</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Où</th><th scope="col">Cote</th><th scope="col">Raison</th></tr></thead><tbody><tr><td>Fenêtre du servo (pièce A)</td><td>23,1 × 12,5 mm</td><td>Corps du servo 22,8 × 12,2 mm + 0,3 mm</td></tr><tr><td>Trous des vis du servo</td><td>Ø 1,8 mm</td><td>Vis autotaraudeuses Ø 2 : elles mordent dans le PLA</td></tr><tr><td>Trous de la caméra (pièce B)</td><td>Ø 2,4 mm</td><td>Vis M2 + 0,4 mm de jeu</td></tr><tr><td>Base de la pièce A</td><td>0,2 mm sous la bosse du servo 2</td><td>La bosse ne frotte pas</td></tr><tr><td>Flasque de la pièce B</td><td>0,3 mm au-dessus du servo 1</td><td>Même avec la caméra inclinée à 45°</td></tr></tbody></table></div>
+<p>Les cotes du servo SG90 ont été confirmées par mesure (partie 5).</p>
+<h3 id="points-d-attention">Points d'attention</h3>
+<ul><li>La <strong>nappe</strong> de la caméra doit suivre les deux rotations sans se tendre ni se plier trop fort.</li><li>Les pièces ne doivent pas <strong>toucher</strong> le module principal sur toute la course des servos.</li></ul>
+<hr>
+<h2 id="5-dimensions-des-composants-pour-modifier-le-module-principal">5. Dimensions des composants (pour modifier le module principal)</h2>
+<p>Dimensions mesurées sur les composants, à utiliser pour corriger le modèle Fusion 360 du module principal (et du module général pour les roues).</p>
+<h3 id="capteur-ultrason-hc-sr04">Capteur ultrason HC-SR04</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Valeur (mm)</th></tr></thead><tbody><tr><td>Longueur × largeur de la carte</td><td>45 × 20</td></tr></tbody></table></div>
+<p>À ajouter dans le module principal : l'emplacement des <strong>4 vis</strong> qui fixent chaque capteur au module.</p>
+<h3 id="roue-omnidirectionnelle">Roue omnidirectionnelle</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Valeur (mm)</th></tr></thead><tbody><tr><td>Diamètre de la roue</td><td>60</td></tr><tr><td>Largeur de la roue</td><td>20</td></tr><tr><td>Diamètre du trou de l'axe</td><td>6</td></tr><tr><td>Épaisseur du moyeu (peut se loger dans le module général)</td><td>6</td></tr></tbody></table></div>
+<ul><li>Fixation sur l'axe du moteur par <strong>vis de pression</strong>.</li><li>La roue est formée de <strong>deux disques métalliques parallèles</strong>. Chaque disque porte <strong>5 petits galets</strong> qui tournent perpendiculairement au sens de rotation de la roue. Les galets d'un disque sont <strong>décalés</strong> par rapport à ceux de l'autre, pour que la roue touche toujours le sol par un galet.</li></ul>
+<h3 id="connecteur-6-pins">Connecteur 6 pins</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Valeur (mm)</th></tr></thead><tbody><tr><td>Longueur × largeur × hauteur</td><td>25 × 5,8 × 4,12</td></tr></tbody></table></div>
+<p>Les dimensions sont les mêmes pour la partie mâle et la partie femelle. Ces connecteurs à 6 pins remplacent les connecteurs à 4 pins prévus au départ.</p>
+<h3 id="servomoteur-9-g-sg90">Servomoteur 9 g (SG90)</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Valeur (mm)</th></tr></thead><tbody><tr><td>Corps : longueur × largeur × hauteur</td><td>22,8 × 12,2 × 22,7</td></tr><tr><td>Longueur totale avec les pattes</td><td>32,2</td></tr><tr><td>Entraxe des 2 trous des pattes</td><td>27,5</td></tr><tr><td>Hauteur du dessous des pattes, depuis le bas du corps</td><td>15,5</td></tr><tr><td>Décalage de l'axe par rapport au centre du corps</td><td>5,4</td></tr></tbody></table></div>
+<p>Ces cotes confirment celles utilisées pour le support caméra (partie 4) : <strong>le support n'a pas besoin d'être modifié</strong>.</p>
+<hr>
+<h2 id="6-lien-avec-le-logiciel-stick-analogique-pour-la-camera">6. Lien avec le logiciel : stick analogique pour la caméra</h2>
+<p>La télécommande du téléphone avait un simple curseur pour un seul angle. Avec les deux servomoteurs, elle a maintenant un <strong>stick analogique</strong> qui oriente la caméra dans les deux directions.</p>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:740px"><img width="740" height="540" loading="lazy" src="../assets/photos/seance4_stick_camera.jpg" alt="Carte « Caméra » de la télécommande : stick analogique, angles affichés et bouton Centrer"></div></div></figure>
+<h3 id="fonctionnement">Fonctionnement</h3>
+<ul><li>On pousse le stick avec le doigt : la caméra tourne <strong>dans ce sens</strong>, d'autant plus vite que le stick est loin du centre (jusqu'à 90° par seconde).</li><li>On relâche : le stick revient au centre et la caméra <strong>garde sa position</strong>.</li><li>Une petite <strong>zone morte</strong> au centre évite les mouvements involontaires.</li><li>Les angles restent dans le débattement du support : gauche / droite de 0 à 180°, haut / bas de 45° à 135°.</li><li>Le bouton <strong>Centrer</strong> remet la caméra à 90° / 90°.</li><li>Le stick est grisé quand le module caméra n'est pas branché.</li><li>La page envoie au plus 10 ordres par seconde au serveur, pour ne pas le surcharger.</li></ul>
+<p>Le serveur reçoit les deux angles sur la route <code>/camera</code> et prépare le message <code>CAMERA &lt;gauche/droite&gt; &lt;haut/bas&gt;</code> pour l'Arduino Uno. La commande vocale (« caméra à gauche », « caméra au centre »…) fonctionne toujours, et le stick affiche les angles qu'elle a choisis.</p>
+</article>
 <nav class="pager" aria-label="Navigation entre les séances"><a href="../seance3/">← Séance 3</a><a href="../seance5/">Séance 5 →</a></nav>
 </main>
 <footer class="footer"><a href="https://youssefjemai.fr/">Youssef Jemai · site personnel</a><span>ROB3 · SÉANCE 04</span><a href="https://youssefjemai.fr/contact/">Contact ↗</a></footer>

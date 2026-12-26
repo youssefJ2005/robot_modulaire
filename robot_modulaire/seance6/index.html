@@ -4,42 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#252525">
-<meta name="description" content="J’ai imprimé les premières pièces du support caméra, testé les servomoteurs et commencé à utiliser la Raspberry Pi.">
+<meta name="description" content="Premiers essais des pièces et de la caméra.">
 <title>Séance 6 — Imprimer les pièces et faire bouger la caméra | Robot modulaire ROB3</title>
 <link rel="canonical" href="https://rob.youssefjemai.fr/robot_modulaire/seance6/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Séance 6 — Imprimer les pièces et faire bouger la caméra">
-<meta property="og:description" content="J’ai imprimé les premières pièces du support caméra, testé les servomoteurs et commencé à utiliser la Raspberry Pi.">
+<meta property="og:description" content="Premiers essais des pièces et de la caméra.">
 <meta property="og:url" content="https://rob.youssefjemai.fr/robot_modulaire/seance6/">
 <meta property="og:image" content="https://rob.youssefjemai.fr/robot_modulaire/assets/photos/seance5_impression_camera.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icone.svg">
-<link rel="stylesheet" href="../site.css">
-<script defer src="../interactions.js"></script>
+<link rel="stylesheet" href="../site.css?v=e9953137">
+<script defer src="../interactions.js?v=7eb27bfc"></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="bar"><a class="logo" href="../">ROB3 <span>LE ROBOT MODULAIRE</span></a><nav aria-label="Navigation principale"><a href="../#robot">Le robot</a><a href="../#modeles">3D</a><a href="../#seances">Séances</a><a class="nav-large" href="../#photos">Photos</a><a href="https://youssefjemai.fr/">Youssef</a></nav></header>
 <main id="contenu" class="report">
 <a class="back" href="../#seances">← Toutes les séances</a>
-<p class="eyebrow">SÉANCE 06 · 4 décembre 2026</p>
-<h1>Imprimer les pièces et faire bouger la caméra</h1>
-<p class="lede">J’ai imprimé les premières pièces du support caméra, testé les servomoteurs et commencé à utiliser la Raspberry Pi.</p>
 <nav class="session-nav" aria-label="Choisir une séance"><span>Séances</span><a href="../seance2/" aria-label="Séance 2">2</a><a href="../seance3/" aria-label="Séance 3">3</a><a href="../seance4/" aria-label="Séance 4">4</a><a href="../seance5/" aria-label="Séance 5">5</a><a href="../seance6/" aria-current=page aria-label="Séance 6">6</a><a href="../seance7/" aria-label="Séance 7">7</a></nav>
-<section class="session-steps" aria-label="Les étapes de la séance"><div class="steps-heading"><span class="eyebrow">LE FIL DE LA SÉANCE</span></div><div class="step-grid">
-<details class="step-card" open><summary><span class="step-number">01</span><span>Passer du dessin à l’impression</span><span class="step-toggle" aria-hidden="true">+</span></summary><p>Les premières pièces du support caméra ont été fabriquées.</p></details>
-<details class="step-card" open><summary><span class="step-number">02</span><span>Essayer les moteurs</span><span class="step-toggle" aria-hidden="true">+</span></summary><p>Les servomoteurs ont répondu aux commandes lors des tests.</p></details>
-<details class="step-card" open><summary><span class="step-number">03</span><span>Repérer ce qu’il faut corriger</span><span class="step-toggle" aria-hidden="true">+</span></summary><p>Une pièce s’emboîte encore mal et le pilotage depuis le site reste à relier au robot.</p></details>
-</div></section>
-<div class="story-grid"><section class="story-card"><h2>Ce que j’ai fait</h2><ul><li>J’ai corrigé et réimprimé certaines pièces après avoir constaté que des trous ne convenaient pas.</li><li>J’ai fait tourner les deux servomoteurs pour vérifier les mouvements de la caméra.</li><li>J’ai installé les outils nécessaires sur la Raspberry Pi et démarré la télécommande sur cette carte.</li></ul></section><section class="story-card"><h2>Le résultat</h2><p>Les servomoteurs bougent pendant le test et la télécommande s’ouvre depuis un téléphone. À cette étape, les consignes envoyées par le site ne font pas encore bouger les servomoteurs du montage réel.</p></section></div>
-<aside class="result"><strong>La suite</strong><p>Corriger la pièce qui s’emboîte encore mal et relier la commande du site aux servomoteurs installés.</p></aside>
-<section class="report-photos" aria-label="Photos de la séance">
-<figure><img width="1125" height="1200" loading="lazy" src="../assets/photos/seance5_impression_camera.jpg" alt="Pièces du support caméra après impression"><figcaption>Pièces du support caméra après impression</figcaption></figure>
-<figure><video controls muted playsinline preload="none" width="720" height="1280" aria-label="Premier essai des servomoteurs (vidéo)" poster="../assets/photos/seance6_test_servos.jpg" src="../assets/photos/seance6_test_servos.mp4"></video><figcaption>Premier essai des servomoteurs (vidéo)</figcaption></figure>
-<figure><img width="900" height="700" loading="lazy" src="../assets/photos/seance5_support_corrige.jpg" alt="Support caméra corrigé"><figcaption>Support caméra corrigé</figcaption></figure>
-<figure><img width="1600" height="1125" loading="lazy" src="../assets/photos/seance5_branchement_servos.jpg" alt="Branchement des servomoteurs pour le test"><figcaption>Branchement des servomoteurs pour le test</figcaption></figure>
-</section>
+<h1>Rapport de la séance 6</h1>
+<p class="report-title">Imprimer les pièces et faire bouger la caméra</p>
+<details class="toc"><summary>Sommaire</summary><ul><li><a href="#1-objectif-de-la-seance">1. Objectif de la séance</a></li><li><a href="#2-impression-3d-du-module-camera">2. Impression 3D du module caméra</a></li><li><a href="#3-les-servomoteurs">3. Les servomoteurs</a></li><li><a href="#4-raspberry-pi-5">4. Raspberry Pi 5</a></li><li><a href="#5-commande-de-la-camera-depuis-le-site">5. Commande de la caméra depuis le site</a></li><li><a href="#6-bilan-de-la-seance">6. Bilan de la séance</a></li></ul></details>
+<article class="md">
+<p><strong>Projet :</strong> Robot modulaire à modules interchangeables<br><strong>Auteur :</strong> Youssef JEMAI<br><strong>Date :</strong> 4 décembre 2026</p>
+<h2 id="1-objectif-de-la-seance">1. Objectif de la séance</h2>
+<ul><li><strong>Imprimer</strong> les pièces du module caméra et corriger les défauts.</li><li>Faire fonctionner les <strong>deux servomoteurs</strong>.</li><li><strong>Commencer à utiliser la Raspberry Pi 5</strong>, reçue pendant cette séance.</li></ul>
+<hr>
+<h2 id="2-impression-3d-du-module-camera">2. Impression 3D du module caméra</h2>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:450px"><img width="1125" height="1200" loading="lazy" src="../assets/photos/seance5_impression_camera.jpg" alt="Les pièces imprimées du module caméra avec les deux servomoteurs"></div></div><figcaption>Pièces imprimées : support de l'arbre (en bas), fourche avec les deux servomoteurs et le palonnier, berçeau (à droite)</figcaption></figure>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Pièce</th><th scope="col">Résultat de l'impression</th><th scope="col">Correction dans Fusion 360</th></tr></thead><tbody><tr><td>Fourche</td><td>bonne</td><td>aucune</td></tr><tr><td>Support de l'arbre</td><td>trou cannelé trop grand : les cannelures ont dû être enlevées</td><td>trou <strong>lisse de Ø 4,7 mm</strong>, sans cannelures</td></tr><tr><td>Palonnier</td><td>trous de vis trop petits, mal imprimés</td><td>vis <strong>M3</strong> : les 4 trous passent de Ø 1,8 à <strong>Ø 2,5 mm</strong> (la vis taraude le plastique)</td></tr><tr><td>Berçeau</td><td>trous de vis trop petits, mal imprimés</td><td>les 2 trous du palonnier passent de Ø 2,2 à <strong>Ø 3,4 mm</strong> ; logement des têtes de vis agrandi (6,5 mm de large, 3 mm de profondeur)</td></tr></tbody></table></div>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:260px"><img width="900" height="700" loading="lazy" src="../assets/photos/seance5_support_corrige.jpg" alt="Support corrigé"></div><div class="md-img" style="--w:260px"><img width="900" height="700" loading="lazy" src="../assets/photos/seance5_palonnier_corrige.jpg" alt="Palonnier corrigé"></div><div class="md-img" style="--w:260px"><img width="900" height="700" loading="lazy" src="../assets/photos/seance5_berceau_corrige.jpg" alt="Berçeau corrigé"></div></div><figcaption>Support, palonnier et berçeau corrigés</figcaption></figure>
+<p>Les trois pièces corrigées sont exportées dans <code>modèle 3D/</code> (fichiers « corrigé » <code>.3mf</code>). Les résultats de la réimpression sont donnés ci-dessous.</p>
+<h3 id="resultats-de-la-reimpression">Résultats de la réimpression</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Élément</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td>Palonnier et berçeau corrigés (vis M3)</td><td>impression <strong>réussie</strong></td></tr><tr><td>Support de l'arbre (trou lisse Ø 4,7 mm)</td><td>trou <strong>encore trop petit</strong> : élargi à la main (vis et marteau), il fonctionne maintenant</td></tr></tbody></table></div>
+<p><strong>Reste à corriger :</strong> agrandir le trou du support dans Fusion 360, pour qu'une prochaine impression s'emboîte sans retouche.</p>
+<hr>
+<h2 id="3-les-servomoteurs">3. Les servomoteurs</h2>
+<h3 id="fonctionnement-d-un-servomoteur">Fonctionnement d'un servomoteur</h3>
+<p>Un servomoteur (ici un <strong>SG90</strong>) est un petit moteur qui <strong>se place à un angle demandé</strong> et le maintient. Il contient un moteur, des engrenages de réduction, un potentiomètre qui mesure la position de l'arbre et une petite électronique de commande.</p>
+<p>Il a trois fils : <strong>alimentation</strong> (rouge, 5 V), <strong>masse</strong> (marron) et <strong>signal</strong> (orange). L'Arduino envoie sur le signal une impulsion toutes les 20 ms, et <strong>sa durée fixe l'angle</strong> : environ 0,5 ms pour 0°, 1,5 ms pour 90° et 2,4 ms pour 180°. L'électronique du servo fait tourner le moteur jusqu'à ce que la position mesurée corresponde à la consigne.</p>
+<p>La bibliothèque <strong>Servo</strong> d'Arduino génère ces impulsions : il suffit d'indiquer l'angle.</p>
+<h3 id="code-pour-un-servomoteur">Code pour un servomoteur</h3>
+<pre tabindex="0"><code>#include &lt;Servo.h&gt;
+
+Servo servo;
+
+void setup() {
+  servo.attach(9);          // fil de signal sur la broche 9
+}
+
+void loop() {
+  servo.write(0);
+  delay(1000);
+  servo.write(90);
+  delay(1000);
+  servo.write(180);
+  delay(1000);
+}</code></pre>
+<p>Le servo passe à 0°, 90° puis 180°, une seconde à chaque position, en boucle.</p>
+<h3 id="programme-des-deux-servomoteurs-du-module-camera">Programme des deux servomoteurs du module caméra</h3>
+<p>Le programme de l'Arduino Uno (<code>code/support_camera/</code>) pilote le servo 1 (gauche / droite, broche 9, de 0 à 180°) et le servo 2 (haut / bas, broche 10, de 45 à 135°). Les servos avancent degré par degré pour éviter les à-coups.</p>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Commande (liaison série)</th><th scope="col">Effet</th></tr></thead><tbody><tr><td><code>CAMERA 120 80</code></td><td>oriente la caméra (envoyée par la télécommande)</td></tr><tr><td><code>CENTRE</code></td><td>remet les deux servos à 90°</td></tr><tr><td><code>TEST</code></td><td>gauche, droite, bas, haut puis centre</td></tr></tbody></table></div>
+<h3 id="branchement">Branchement</h3>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:560px"><img width="1600" height="1125" loading="lazy" src="../assets/photos/seance5_branchement_servos.jpg" alt="Branchement des deux servomoteurs sur l&#x27;Arduino Uno"></div></div><figcaption>Les deux servomoteurs reliés à l'Arduino Uno</figcaption></figure>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Fil du servo</th><th scope="col">Relié à</th></tr></thead><tbody><tr><td>signal (orange)</td><td>une sortie digitale de la Uno, une par servo</td></tr><tr><td>alimentation et masse</td><td>le 5 V et le GND de la Uno, par la plaque d'essai</td></tr></tbody></table></div>
+<p>La Uno est reliée par USB. Pour ce test, les servos sont <strong>alimentés par la Uno</strong> ; une alimentation 5 V séparée sera préférable dans le robot.</p>
+<h3 id="premier-test-reussi">Premier test réussi</h3>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:360px"><video controls muted playsinline loop preload="none" width="400" height="360" aria-label="Premier test réussi des servomoteurs" poster="../assets/photos/seance5_test_servos.jpg" src="../assets/photos/seance5_test_servos.mp4"></video></div></div><figcaption>Premier test réussi (extrait de vidéo) : la fourche tourne sur le support réimprimé (blanc)</figcaption></figure>
+<p><strong>Le support de l'arbre sera modifié par la suite</strong> : son trou a encore dû être élargi à la main.</p>
+<hr>
+<h2 id="4-raspberry-pi-5">4. Raspberry Pi 5</h2>
+<p>La carte <strong>Raspberry Pi 5</strong> a été reçue et mise en route pendant la séance.</p>
+<p><strong>Problèmes rencontrés :</strong></p>
+<ul><li>difficultés de mise en route et de connexion entre la carte et l'ordinateur ;</li><li>la <strong>caméra</strong> n'est pas encore arrivée et aucun micro n'était disponible : la détection d'objets et la commande vocale n'ont pas pu être testées sur la carte.</li></ul>
+<p><strong>Résultat :</strong> la télécommande tourne maintenant <strong>sur la Raspberry Pi</strong> et a été testée avec le téléphone : les ordres de déplacement et d'orientation de la caméra sont bien reçus par la carte.</p>
+<p><strong>Liaison avec les Arduino :</strong> la Uno (moteurs et caméra) et la Mega (capteurs) seront reliées à la Pi par USB. Le programme de liaison est écrit, mais <strong>pas encore essayé avec les vraies cartes</strong>.</p>
+<h3 id="outils-de-programmation">Outils de programmation</h3>
+<p><strong>VS Code</strong> et <strong>Arduino IDE</strong> (1.8.19) sont installés sur la Raspberry Pi, pour programmer les cartes directement depuis le robot et <strong>faciliter les manipulations par la suite</strong>.</p>
+<p><strong>Problème rencontré :</strong> les premières versions téléchargées étaient faites pour un PC et ne fonctionnent pas sur la Pi (processeur ARM). Il a fallu prendre les versions ARM 64 bits.</p>
+<hr>
+<h2 id="5-commande-de-la-camera-depuis-le-site">5. Commande de la caméra depuis le site</h2>
+<p>La Raspberry Pi héberge le site de télécommande et pilote les deux servomoteurs <strong>à travers l'Arduino Uno</strong> : la Pi gère le site, la Uno génère les signaux des servos.</p>
+<pre tabindex="0"><code>Site (téléphone ou écran de la Pi)
+   |  1. HTTP, par le Wi-Fi : POST /camera {"pan": 120, "tilt": 80}
+Raspberry Pi : serveur.py (Flask)
+   |  2. câble USB, liaison série 115200 bauds : "CAMERA 120 80"
+Arduino Uno : support_camera.ino
+   |  3. impulsions sur les broches 9 et 10
+Servo 1 (gauche / droite)   Servo 2 (haut / bas)</code></pre>
+<ol><li><strong>Dans le site</strong>, le stick donne la vitesse de rotation : le site calcule les deux angles et les envoie au serveur, jusqu'à 10 fois par seconde. Le bouton « Centrer » envoie 90° et 90°.</li><li><strong>Sur la Raspberry Pi</strong>, le serveur limite les angles (pan de 0 à 180°, tilt de 45 à 135°), puis écrit une ligne de texte sur le port USB. Au démarrage, il a repéré la Uno en lui demandant <code>QUI</code> (réponse : <code>CARTE UNO</code>).</li><li><strong>Sur la Uno</strong>, le programme lit la ligne, répond <code>OK CAMERA 120 80</code>, puis fait avancer chaque servo degré par degré (1° toutes les 8 ms) jusqu'à l'angle demandé.</li></ol>
+<p>Cet enchaînement a été vérifié sur l'ordinateur avec une Uno <strong>simulée</strong> ; mais <strong>sur le vrai montage, les servomoteurs ne bougent pas encore depuis le site</strong> : ce point reste à résoudre.</p>
+<p><strong>Pour l'utiliser :</strong> Uno branchée en USB sur la Pi avec <code>support_camera.ino</code>, Arduino IDE fermé, puis <code>bash ~/robot/code/raspberry/lancer.sh</code> : le site s'ouvre sur la Pi.</p>
+<hr>
+<h2 id="6-bilan-de-la-seance">6. Bilan de la séance</h2>
+<h3 id="reussites">Réussites</h3>
+<ul><li>Impression de la <strong>fourche</strong>, puis du <strong>palonnier</strong> et du <strong>berçeau</strong> corrigés.</li><li><strong>Test des deux servomoteurs</strong> réussi.</li><li><strong>Raspberry Pi 5</strong> mise en route ; la télécommande tourne sur la carte et a été testée avec le téléphone.</li><li>VS Code et Arduino IDE installés sur la Raspberry Pi.</li></ul>
+<h3 id="problemes-rencontres">Problèmes rencontrés</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Problème</th><th scope="col">Solution ou état</th></tr></thead><tbody><tr><td>Support de l'arbre : trou cannelé trop grand à la 1re impression</td><td>cannelures supprimées</td></tr><tr><td>Support de l'arbre : trou lisse trop petit à la réimpression</td><td>élargi à la main ; modèle à corriger</td></tr><tr><td>Trous de vis du palonnier et du berçeau trop petits</td><td>passage à des vis <strong>M3</strong></td></tr><tr><td>Connexion difficile entre l'ordinateur et la Raspberry Pi</td><td>résolu</td></tr><tr><td>Les servomoteurs ne bougent pas depuis le site</td><td>à résoudre</td></tr><tr><td>Logiciels téléchargés pour PC, inutilisables sur la Pi</td><td>versions ARM installées</td></tr><tr><td>Caméra pas encore reçue, pas de micro</td><td>vision et voix non testées sur la Pi</td></tr><tr><td>Masse estimée ≈ 3,15 kg, au-dessus de la limite de 3 kg</td><td>à réduire</td></tr></tbody></table></div>
+</article>
 <nav class="pager" aria-label="Navigation entre les séances"><a href="../seance5/">← Séance 5</a><a href="../seance7/">Séance 7 →</a></nav>
 </main>
 <footer class="footer"><a href="https://youssefjemai.fr/">Youssef Jemai · site personnel</a><span>ROB3 · SÉANCE 06</span><a href="https://youssefjemai.fr/contact/">Contact ↗</a></footer>

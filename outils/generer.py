@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère les pages de séance du site.
+"""Génère les pages de séance du site à partir des rapports Markdown.
 
   python3 outils/generer.py               régénère tout le site
   python3 outils/generer.py --nouvelle 8  prépare la fiche de la séance 8
@@ -7,6 +7,7 @@
 Les médias sont copiés depuis projet_ROB3/, qui n'est jamais modifié.
 """
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -17,6 +18,8 @@ from pathlib import Path
 
 from PIL import Image, ImageFilter, ImageOps
 
+from rendu import ligne, rendre
+
 SITE = Path(__file__).resolve().parent.parent
 RACINE = SITE / 'robot_modulaire'
 FICHES = SITE / 'outils' / 'seances'
@@ -25,10 +28,21 @@ PROJET = SITE.parent / 'projet_ROB3'
 URL = 'https://rob.youssefjemai.fr'
 VIDE = 'À REMPLIR'
 # Images utilisées par la page d'accueil, en plus de celles des séances.
-ACCUEIL = ['seance5_camera_sur_module.png', 'seance7_video_module_roulant.png', 'seance7_video_module_flottant.png']
+ACCUEIL = ['seance7_prototype_assemble.jpg', 'seance7_assemblage_bois.jpg', 'seance5_impression_camera.jpg', 'seance7_ecran.jpg',
+           'seance3_ultrasons_branchement.jpeg', 'seance3_impression_module_principal.jpeg', 'seance5_branchement_servos.jpg',
+           'seance5_support_cartes.png', 'seance5_camera_sur_module.png', 'seance7_video_module_roulant.png', 'seance7_video_module_flottant.png']
 ANIMATIONS = {'roues.mp4': 'module-roues.mp4', 'nautique.mp4': 'module-nautique.mp4'}
 
+# Passages adaptés pour la version publique ; le rapport d'origine n'est pas modifié.
+PUBLIC = [
+    (r'le Mac\b', 'mon ordinateur portable'), (r'du Mac\b', 'de mon ordinateur portable'),
+    (r'sur Mac\b', 'sur mon ordinateur portable'), (r'\bMac\b', 'ordinateur portable'),
+    (r'\b\d{1,3}(?:\.\d{1,3}){3}\b', '<adresse IP>'), (r"les capteurs d'eau et de température", 'le capteur de température'),
+]
+INTERDITS = r'étanch|amphibie|\bMac\b|mot de passe|\b\d{1,3}(?:\.\d{1,3}){3}\b|À REMPLIR'
+
 e = html.escape
+utilises = set()
 
 
 def ffmpeg(*args):
@@ -38,14 +52,19 @@ def ffmpeg(*args):
 def preparer(media):
     """Copie un média dans le site et renvoie (nom, largeur, hauteur)."""
     source = PROJET / 'media' / media['fichier']
-    video = source.suffix.lower() == '.mp4'
+    video = source.suffix.lower() in ('.mp4', '.gif')
     sortie = PHOTOS / (source.stem + ('.mp4' if video else '.jpg'))
     image = sortie.with_suffix('.jpg')
+    if (sortie.name, image.name) in utilises:
+        return (sortie.name, *Image.open(image).size)
+    utilises.add((sortie.name, image.name))
     if source.exists():
-        if video:
+        if video and sortie.exists() and sortie.stat().st_mtime > source.stat().st_mtime:
+            pass  # vidéo déjà convertie
+        elif video:
             # Le son est retiré : on peut y entendre d'autres personnes.
-            ffmpeg('-i', source, '-an', '-map_metadata', '-1', '-c:v', 'libx264', '-crf', '27', '-pix_fmt', 'yuv420p',
-                   '-vf', 'scale=min(720\\,iw):-2', '-movflags', '+faststart', sortie)
+            ffmpeg('-i', source, '-an', '-map_metadata', '-1', '-c:v', 'libx264', '-crf', '31', '-pix_fmt', 'yuv420p',
+                   '-vf', 'scale=min(540\\,iw):-2', '-movflags', '+faststart', sortie)
             ffmpeg('-i', sortie, '-frames:v', '1', image)
         else:
             im = ImageOps.exif_transpose(Image.open(source))
@@ -65,15 +84,34 @@ def preparer(media):
     return (sortie.name, *Image.open(image).size)
 
 
-def figure(media):
-    nom, l, h = preparer(media)
-    legende = e(media['legende'])
-    if nom.endswith('.mp4'):
-        corps = (f'<video controls muted playsinline preload="none" width="{l}" height="{h}" aria-label="{legende}" '
-                 f'poster="../assets/photos/{Path(nom).stem}.jpg" src="../assets/photos/{nom}"></video>')
-    else:
-        corps = f'<img width="{l}" height="{h}" loading="lazy" src="../assets/photos/{nom}" alt="{legende}">'
-    return f'<figure>{corps}<figcaption>{legende}</figcaption></figure>'
+def fabrique(s):
+    def media(groupe, legende):
+        figures = []
+        for source, texte, largeur in groupe:
+            fichier = source.rsplit('/', 1)[-1]
+            if fichier in s.get('exclure', {}):
+                return f'<p class="md-note">{e(s["exclure"][fichier])}</p>'
+            nom, l, h = preparer({'fichier': fichier, 'masquer': s.get('masquer', {}).get(fichier, [])})
+            # Les images verticales ou petites gardent une taille raisonnable.
+            taille = largeur or min(l, 760, round(620 * l / h))
+            style = f'style="--w:{taille}px"'
+            if nom.endswith('.mp4'):
+                boucle = ' loop' if fichier.endswith('.gif') else ''
+                corps = (f'<video controls muted playsinline{boucle} preload="none" width="{l}" height="{h}" aria-label="{e(texte)}" '
+                         f'poster="../assets/photos/{Path(nom).stem}.jpg" src="../assets/photos/{nom}"></video>')
+            else:
+                corps = f'<img width="{l}" height="{h}" loading="lazy" src="../assets/photos/{nom}" alt="{e(texte)}">'
+            figures.append(f'<div class="md-img" {style}>{corps}</div>')
+        bas = f'<figcaption>{ligne(legende)}</figcaption>' if legende else ''
+        return f'<figure class="md-figure"><div class="md-row">{"".join(figures)}</div>{bas}</figure>'
+    return media
+
+
+def lire_rapport(n):
+    texte = (PROJET / 'rapport_hébdomadaire' / f'séance_{n}.md').read_text()
+    for motif, public in PUBLIC:
+        texte = re.sub(motif, public, texte)
+    return texte
 
 
 def page(s, toutes):
@@ -82,21 +120,28 @@ def page(s, toutes):
     i = numeros.index(n)
     avant = f'<a href="../seance{numeros[i - 1]}/">← Séance {numeros[i - 1]}</a>' if i else '<a href="../">← Retour au projet</a>'
     apres = f'<a href="../seance{numeros[i + 1]}/">Séance {numeros[i + 1]} →</a>' if i + 1 < len(numeros) else '<a href="../#avancement">Où en est le robot →</a>'
-    etapes = '\n'.join(
-        f'<details class="step-card" open><summary><span class="step-number">{k:02}</span><span>{e(x["titre"])}</span>'
-        f'<span class="step-toggle" aria-hidden="true">+</span></summary><p>{e(x["texte"])}</p></details>'
-        for k, x in enumerate(s['etapes'], 1))
     fil = ''.join(f'<a href="../seance{k}/"{" aria-current=page" if k == n else ""} aria-label="Séance {k}">{k}</a>' for k in numeros)
-    premiere = next((m for m in s['medias'] if not m['fichier'].endswith('.mp4')), None)
-    apercu = Path(premiere['fichier']).stem + '.jpg' if premiere else 'seance7_prototype_assemble.jpg'
+    corps, sommaire = rendre(s['rapport'], fabrique(s))
+    apercu = re.search(r'photos/([\w.-]+\.jpg)', corps)
     valeurs = {
-        'N': n, 'NN': f'{n:02}', 'DATE': e(s['date']), 'TITRE': e(s['titre']), 'INTRO': e(s['intro']),
-        'ETAPES': etapes, 'FIL': fil, 'FAIT': ''.join(f'<li>{e(x)}</li>' for x in s['fait']),
-        'RESULTAT': e(s['resultat']), 'SUITE': e(s['suite']), 'MEDIAS': '\n'.join(map(figure, s['medias'])),
-        'AVANT': avant, 'APRES': apres, 'APERCU': f'{URL}/robot_modulaire/assets/photos/{apercu}',
+        'N': n, 'NN': f'{n:02}', 'DATE': e(s['date']), 'TITRE': e(s['titre']), 'INTRO': e(s['carte']['texte']),
+        'FIL': fil, 'RAPPORT': corps, 'SOMMAIRE': ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in sommaire),
+        'AVANT': avant, 'APRES': apres,
+        'APERCU': f'{URL}/robot_modulaire/assets/photos/{apercu[1] if apercu else "seance7_prototype_assemble.jpg"}',
         'URL': f'{URL}/robot_modulaire/seance{n}/'}
     modele = (SITE / 'outils' / 'modele_seance.html').read_text()
-    return re.sub(r'\{\{(\w+)\}\}', lambda m: str(valeurs[m[1]]), modele)
+    resultat = re.sub(r'\{\{(\w+)\}\}', lambda m: str(valeurs[m[1]]), modele)
+    interdit = re.search(INTERDITS, resultat)
+    if interdit:
+        sys.exit(f'Séance {n} : « {interdit[0]} » ne doit pas être publié (voir PUBLIC dans generer.py).')
+    return versionner(resultat)
+
+
+def versionner(texte):
+    """Ajoute une empreinte aux styles et scripts pour éviter les anciennes versions en cache."""
+    def marque(m):
+        return f'{m[1]}?v={hashlib.md5((RACINE / m[2]).read_bytes()).hexdigest()[:8]}"'
+    return re.sub(r'("(?:\.\./)?((?:site\.css|interactions\.js|viewer\.js)))(?:\?v=\w+)?"', marque, texte)
 
 
 def remplacer(texte, balise, contenu):
@@ -121,7 +166,7 @@ def accueil(toutes):
     t = remplacer(t, 'NOMBRE', f'{len(toutes)} séances')
     t = remplacer(t, 'DERNIERE', f'<a class="button" href="seance{toutes[-1]["numero"]}/">Lire la dernière séance →</a>')
     t = remplacer(t, 'MAJ', f'Mis à jour après la séance {toutes[-1]["numero"]}, le {e(toutes[-1]["date"])}.')
-    fichier.write_text(t)
+    fichier.write_text(versionner(t))
 
 
 def charger():
@@ -131,6 +176,8 @@ def charger():
         if VIDE in json.dumps(s, ensure_ascii=False):
             print(f"Séance {s['numero']} : fiche incomplète, page non publiée.")
         else:
+            s['rapport'] = lire_rapport(s['numero'])
+            s['date'] = re.search(r'\*\*Date :\*\*\s*(.+)', s['rapport'])[1].strip()
             pretes.append(s)
     return pretes
 
@@ -140,16 +187,12 @@ def nouvelle(n):
     if fiche.exists():
         sys.exit(f'{fiche.name} existe déjà.')
     rapport = PROJET / 'rapport_hébdomadaire' / f'séance_{n}.md'
-    texte = rapport.read_text() if rapport.exists() else ''
-    date = re.search(r'\*\*Date :\*\*\s*(.+)', texte)
-    medias = list(dict.fromkeys(re.findall(r'media/([\w.-]+\.(?:png|jpe?g|mp4))', texte)))
-    fiche.write_text(json.dumps({
-        'numero': n, 'date': date[1].strip() if date else VIDE, 'titre': VIDE,
-        'carte': {'titre': VIDE, 'texte': VIDE}, 'intro': VIDE,
-        'etapes': [{'titre': VIDE, 'texte': VIDE} for _ in range(3)],
-        'fait': [VIDE], 'resultat': VIDE, 'suite': VIDE,
-        'medias': [{'fichier': m, 'legende': VIDE} for m in medias]}, ensure_ascii=False, indent=2) + '\n')
-    print(f'Fiche créée : {fiche.relative_to(SITE)}' + ('' if texte else f' (rapport {rapport.name} introuvable)'))
+    if not rapport.exists():
+        sys.exit(f'{rapport.name} introuvable : la séance doit être terminée.')
+    fiche.write_text(json.dumps({'numero': n, 'titre': VIDE, 'carte': {'titre': VIDE, 'texte': VIDE}, 'suite': VIDE,
+                                 'masquer': {}, 'exclure': {}}, ensure_ascii=False, indent=2) + '\n')
+    medias = dict.fromkeys(re.findall(r'media/([\w.-]+)', rapport.read_text()))
+    print(f'Fiche créée : {fiche.relative_to(SITE)}\nImages à contrôler (visages, écrans) : ' + ', '.join(medias))
 
 
 def generer():
@@ -171,6 +214,10 @@ def generer():
         origine = PROJET / 'videos_attachements' / 'videos' / source
         if origine.exists():
             shutil.copyfile(origine, RACINE / 'assets' / nom)
+    gardes = {nom for paire in utilises for nom in paire}
+    for f in PHOTOS.iterdir():
+        if f.name not in gardes:
+            f.unlink()
     accueil(toutes)
     pages = ['/robot_modulaire/'] + [f"/robot_modulaire/seance{s['numero']}/" for s in toutes]
     (SITE / 'sitemap.xml').write_text(

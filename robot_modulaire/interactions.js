@@ -9,7 +9,7 @@ const closePhoto = () => photoDialog.close();
 photoDialog.querySelector('.photo-dialog-close').addEventListener('click', closePhoto);
 photoDialog.addEventListener('click', event => { if (event.target === photoDialog) closePhoto(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && photoDialog.open) closePhoto(); });
-document.querySelectorAll('.gallery img, .report-photos img').forEach(image => {
+document.querySelectorAll('.gallery img, .md-figure img').forEach(image => {
   image.tabIndex = 0;
   image.setAttribute('role', 'button');
   image.setAttribute('aria-label', `${image.alt} — agrandir`);

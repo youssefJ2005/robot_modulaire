@@ -4,42 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#252525">
-<meta name="description" content="J’ai commencé à tester comment le robot pourrait voir des objets, comprendre quelques commandes et être piloté depuis un téléphone.">
+<meta name="description" content="Essais pour voir, écouter et mesurer les distances.">
 <title>Séance 3 — Essayer la vision, la voix et les capteurs | Robot modulaire ROB3</title>
 <link rel="canonical" href="https://rob.youssefjemai.fr/robot_modulaire/seance3/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Séance 3 — Essayer la vision, la voix et les capteurs">
-<meta property="og:description" content="J’ai commencé à tester comment le robot pourrait voir des objets, comprendre quelques commandes et être piloté depuis un téléphone.">
+<meta property="og:description" content="Essais pour voir, écouter et mesurer les distances.">
 <meta property="og:url" content="https://rob.youssefjemai.fr/robot_modulaire/seance3/">
 <meta property="og:image" content="https://rob.youssefjemai.fr/robot_modulaire/assets/photos/seance3_yolo_telecommande.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icone.svg">
-<link rel="stylesheet" href="../site.css">
-<script defer src="../interactions.js"></script>
+<link rel="stylesheet" href="../site.css?v=e9953137">
+<script defer src="../interactions.js?v=7eb27bfc"></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="bar"><a class="logo" href="../">ROB3 <span>LE ROBOT MODULAIRE</span></a><nav aria-label="Navigation principale"><a href="../#robot">Le robot</a><a href="../#modeles">3D</a><a href="../#seances">Séances</a><a class="nav-large" href="../#photos">Photos</a><a href="https://youssefjemai.fr/">Youssef</a></nav></header>
 <main id="contenu" class="report">
 <a class="back" href="../#seances">← Toutes les séances</a>
-<p class="eyebrow">SÉANCE 03 · 17 novembre 2026</p>
-<h1>Essayer la vision, la voix et les capteurs</h1>
-<p class="lede">J’ai commencé à tester comment le robot pourrait voir des objets, comprendre quelques commandes et être piloté depuis un téléphone.</p>
 <nav class="session-nav" aria-label="Choisir une séance"><span>Séances</span><a href="../seance2/" aria-label="Séance 2">2</a><a href="../seance3/" aria-current=page aria-label="Séance 3">3</a><a href="../seance4/" aria-label="Séance 4">4</a><a href="../seance5/" aria-label="Séance 5">5</a><a href="../seance6/" aria-label="Séance 6">6</a><a href="../seance7/" aria-label="Séance 7">7</a></nav>
-<section class="session-steps" aria-label="Les étapes de la séance"><div class="steps-heading"><span class="eyebrow">LE FIL DE LA SÉANCE</span></div><div class="step-grid">
-<details class="step-card" open><summary><span class="step-number">01</span><span>Faire voir le robot</span><span class="step-toggle" aria-hidden="true">+</span></summary><p>La caméra et un premier système de reconnaissance d’objets ont été essayés.</p></details>
-<details class="step-card" open><summary><span class="step-number">02</span><span>Ajouter des commandes</span><span class="step-toggle" aria-hidden="true">+</span></summary><p>Une page de pilotage sur téléphone et une commande vocale ont été préparées.</p></details>
-<details class="step-card" open><summary><span class="step-number">03</span><span>Mesurer les obstacles</span><span class="step-toggle" aria-hidden="true">+</span></summary><p>Quatre capteurs à ultrasons ont été branchés. Les premiers essais ont révélé des mesures parfois irrégulières.</p></details>
-</div></section>
-<div class="story-grid"><section class="story-card"><h2>Ce que j’ai fait</h2><ul><li>J’ai essayé la reconnaissance d’objets avec la caméra et la commande vocale avec un microphone.</li><li>J’ai préparé une page de télécommande utilisable depuis un téléphone.</li><li>J’ai branché quatre capteurs à ultrasons sur une carte Arduino pour mesurer la distance aux obstacles.</li><li>J’ai imprimé de petits morceaux des pièces pour vérifier leur forme et le logement des capteurs.</li></ul></section><section class="story-card"><h2>Le résultat</h2><p>La reconnaissance d’objets fonctionne pendant les essais sur ordinateur. Les capteurs répondent, mais l’un d’eux renvoie parfois une mesure vide. Certaines commandes vocales arrivent avec un délai.</p></section></div>
-<aside class="result"><strong>La suite</strong><p>Poursuivre les essais sur les composants du robot et corriger les retards et mesures irrégulières.</p></aside>
-<section class="report-photos" aria-label="Photos de la séance">
-<figure><img width="1210" height="1614" loading="lazy" src="../assets/photos/seance3_yolo_telecommande.jpg" alt="Reconnaissance d’objets sur la télécommande (visages masqués)"><figcaption>Reconnaissance d’objets sur la télécommande (visages masqués)</figcaption></figure>
-<figure><img width="1440" height="1920" loading="lazy" src="../assets/photos/seance3_ultrasons_branchement.jpg" alt="Branchement des capteurs à ultrasons"><figcaption>Branchement des capteurs à ultrasons</figcaption></figure>
-<figure><img width="1920" height="1440" loading="lazy" src="../assets/photos/seance3_impression_module_principal.jpg" alt="Premier morceau imprimé du module principal"><figcaption>Premier morceau imprimé du module principal</figcaption></figure>
-<figure><img width="1440" height="1920" loading="lazy" src="../assets/photos/seance3_impression_module_general.jpg" alt="Essai imprimé de la pièce de liaison"><figcaption>Essai imprimé de la pièce de liaison</figcaption></figure>
-</section>
+<h1>Rapport de la séance 3</h1>
+<p class="report-title">Essayer la vision, la voix et les capteurs</p>
+<details class="toc"><summary>Sommaire</summary><ul><li><a href="#1-objectif-de-la-seance">1. Objectif de la séance</a></li><li><a href="#2-reconnaissance-d-objets-yolo">2. Reconnaissance d'objets : YOLO</a></li><li><a href="#3-commande-vocale-vosk">3. Commande vocale : Vosk</a></li><li><a href="#4-controle-depuis-le-telephone">4. Contrôle depuis le téléphone</a></li><li><a href="#5-lien-avec-le-reste-du-robot">5. Lien avec le reste du robot</a></li><li><a href="#6-test-des-4-capteurs-ultrasons">6. Test des 4 capteurs ultrasons</a></li><li><a href="#7-test-d-impression-3d-coupes">7. Test d'impression 3D (coupes)</a></li><li><a href="#8-acces-direct-aux-fonctionnalites">8. Accès direct aux fonctionnalités</a></li><li><a href="#9-avancement">9. Avancement</a></li></ul></details>
+<article class="md">
+<p><strong>Projet :</strong> Robot modulaire à modules interchangeables<br><strong>Auteur :</strong> Youssef JEMAI<br><strong>Date :</strong> 17 novembre 2026</p>
+<h2 id="1-objectif-de-la-seance">1. Objectif de la séance</h2>
+<p>Commencer la partie logicielle d'intelligence embarquée :</p>
+<ul><li>la <strong>reconnaissance d'objets</strong> par la caméra (YOLO) ;</li><li>la <strong>commande vocale</strong> par le microphone (Vosk) ;</li><li>le <strong>contrôle depuis le téléphone</strong> par une page web (Flask) ;</li><li>un premier <strong>test matériel</strong> : 4 capteurs ultrasons HC-SR04 sur une seule carte Arduino.</li></ul>
+<p>Toutes les pièces n'étant pas encore reçues, les programmes d'IA sont d'abord testés sur mon ordinateur portable (webcam et micro intégrés). Ils sont écrits pour tourner ensuite sur la Raspberry Pi sans réécriture. Le code se trouve dans <code>vision/</code>, <code>voix/</code>, <code>telecommande/</code> et <code>code/</code>.</p>
+<hr>
+<h2 id="2-reconnaissance-d-objets-yolo">2. Reconnaissance d'objets : YOLO</h2>
+<h3 id="principe">Principe</h3>
+<p>YOLO (<em>You Only Look Once</em>) est un réseau de neurones de détection d'objets. Il analyse l'image <strong>en une seule passe</strong>, ce qui le rend assez rapide pour du temps réel :</p>
+<ol><li>l'image de la caméra est redimensionnée puis envoyée au réseau ;</li><li>le réseau prédit directement des <strong>cadres</strong> (position et taille), la <strong>classe</strong> de l'objet (personne, bouteille, chaise…) et un <strong>score de confiance</strong> ;</li><li>les cadres dont le score est inférieur au seuil (ici 0,5) sont éliminés, ainsi que les doublons.</li></ol>
+<p>Le modèle utilisé est <strong>YOLO11n</strong> (« nano »), la version la plus légère, déjà entraînée sur 80 classes d'objets courants (jeu de données COCO).</p>
+<h3 id="programme-vision-yolo-test-py">Programme (<code>vision/yolo_test.py</code>)</h3>
+<ul><li>Capture d'image : webcam sur mon ordinateur portable, Camera Module 3 sur la Raspberry Pi (option <code>--picam</code>).</li><li>Pour chaque image : détection, affichage des cadres et des images par seconde, liste des objets détectés dans le terminal.</li><li>Cette liste servira à envoyer des ordres aux Arduino (suivi de cible).</li></ul>
+<h3 id="test-sur-la-telecommande-telephone">Test sur la télécommande (téléphone)</h3>
+<p>La détection YOLO a été testée en direct depuis le téléphone, via la page de la télécommande (bouton <strong>IA : ON</strong>). Le flux de la webcam de mon ordinateur portable est analysé à environ <strong>28 images par seconde</strong> ; chaque objet est encadré avec sa classe et son score, et la liste des objets détectés s'affiche en bas de l'image.</p>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:465px"><img width="1210" height="1614" loading="lazy" src="../assets/photos/seance3_yolo_telecommande.jpg" alt="Test de YOLO affiché sur la télécommande du téléphone"></div></div><figcaption>Figure : détection de personnes (scores de 0,79 à 0,91) et d'un ordinateur portable (0,59) sur la page de la télécommande.</figcaption></figure>
+<h3 id="passage-sur-la-raspberry-pi">Passage sur la Raspberry Pi</h3>
+<ul><li>Raspberry Pi OS <strong>64 bits</strong> obligatoire.</li><li>Export du modèle au format <strong>NCNN</strong>, optimisé pour les processeurs ARM.</li><li>La vitesse sera nettement plus faible que sur mon ordinateur portable : à mesurer sur la carte. Si elle est insuffisante, un accélérateur (Raspberry Pi AI HAT+) est envisageable.</li></ul>
+<hr>
+<h2 id="3-commande-vocale-vosk">3. Commande vocale : Vosk</h2>
+<h3 id="principe">Principe</h3>
+<p>Vosk est un moteur de reconnaissance vocale <strong>hors ligne</strong> : le robot n'a pas besoin d'internet.</p>
+<ol><li>le micro enregistre le son à 16 kHz, par petits blocs ;</li><li>le modèle français (« small », environ 40 Mo) transforme le son en texte ;</li><li>une <strong>grammaire limitée</strong> n'autorise que la liste des commandes du robot : la reconnaissance est plus fiable et plus rapide qu'une dictée libre ;</li><li>chaque mot reconnu est associé à un ordre (<code>avance</code> → <code>AVANCE</code>).</li></ol>
+<h3 id="programme-voix-voix-test-py">Programme (<code>voix/voix_test.py</code>)</h3>
+<p>La commande vocale reconnaît <strong>les mêmes commandes que la télécommande du téléphone</strong> (21 phrases) :</p>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Phrase prononcée</th><th scope="col">Effet</th></tr></thead><tbody><tr><td>avance / recule / gauche / droite</td><td>déplacement simple</td></tr><tr><td>avance à gauche / avance à droite / recule à gauche / recule à droite</td><td>diagonales (mode terrestre)</td></tr><tr><td>tourne à gauche / tourne à droite</td><td>rotation sur place (mode terrestre)</td></tr><tr><td>stop / arrête / halte / urgence</td><td>STOP</td></tr><tr><td>plus vite / moins vite</td><td>vitesse ± 20 %</td></tr><tr><td>caméra à gauche / caméra à droite / caméra au centre</td><td>orientation de la caméra</td></tr><tr><td>active la détection / désactive la détection</td><td>YOLO ON / OFF</td></tr></tbody></table></div>
+<ul><li>Tous les mots ont été vérifiés : ils sont présents dans le vocabulaire du petit modèle français.</li><li>Avec l'option <code>--serveur</code>, chaque commande est envoyée à la télécommande, exactement comme un appui sur un bouton du site.</li><li><strong>Affichage sur la télécommande :</strong> la phrase entendue et son effet (ex. « avance à gauche → AVANT GAUCHE ») apparaissent en bleu sur la vidéo pendant 4 secondes et sont ajoutés au journal des ordres de la page (route <code>POST /voix</code>, champ <code>voix</code> de <code>/etat</code>).</li></ul>
+<h3 id="test-de-la-commande-vocale-avec-la-telecommande">Test de la commande vocale avec la télécommande</h3>
+<p>Test réalisé avec le téléphone devant mon ordinateur portable : le téléphone affiche la télécommande (vidéo de la webcam avec la détection YOLO), pendant que la commande vocale tourne sur mon ordinateur portable et envoie ses ordres au serveur.</p>
+<p class="md-note">Vidéo du test (8 s) non publiée : d’autres personnes y sont visibles.</p>
+<p><strong>Résultats :</strong></p>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Phrase</th><th scope="col">Reconnue ?</th><th scope="col">Effet sur le site</th></tr></thead><tbody><tr><td>avance</td><td>Oui (testée sur la vidéo)</td><td>ordre AVANCE affiché, avec un <strong>délai</strong></td></tr><tr><td>droite, gauche</td><td>Oui (observées pendant les essais)</td><td>ordres DROITE / GAUCHE reçus par le serveur</td></tr><tr><td>avance à gauche</td><td>Oui (observée pendant les essais)</td><td>ordre AVANT_GAUCHE reçu par le serveur</td></tr><tr><td>stop, urgence</td><td>Oui (observées pendant les essais)</td><td>ordre STOP</td></tr></tbody></table></div>
+<ul><li>Les autres phrases de la grammaire (recule, avance à droite, recule à gauche / à droite, tourne à gauche / à droite, arrête, halte, plus vite, moins vite, caméra à gauche / à droite / au centre, active / désactive la détection) suivent exactement le même chemin (reconnaissance → <code>POST</code> vers la télécommande) ; elles seront testées une à une à la prochaine séance.</li><li><strong>Problème observé :</strong> la commande vocale arrive sur le site avec un <strong>délai</strong> perceptible après la phrase. À corriger lors des séances suivantes (taille des blocs audio, attente de la fin de phrase par Vosk, requêtes HTTP envoyées en série).</li></ul>
+<p><strong>Test sur mon ordinateur portable :</strong> fonctionne. Au premier essai, seuls 5 mots sur 7 étaient reconnus ; le vocabulaire n'étant pas en cause, il faut retester avec les phrases plus longues, qui sont généralement mieux reconnues que les mots isolés.</p>
+<hr>
+<h2 id="4-controle-depuis-le-telephone">4. Contrôle depuis le téléphone</h2>
+<h3 id="principe">Principe</h3>
+<p>La Raspberry Pi héberge une <strong>page web</strong> grâce au serveur Python <strong>Flask</strong>. Le téléphone (Samsung, Android) ouvre cette page dans son navigateur : aucune application à installer.</p>
+<ol><li>le serveur lit la caméra en continu et envoie les images au téléphone sous forme de flux vidéo (MJPEG) ;</li><li>la page affiche la vidéo, 4 flèches de déplacement, un bouton STOP et un bouton pour activer YOLO ;</li><li>chaque appui envoie un <strong>ordre</strong> au serveur (<code>AVANCE</code>, <code>GAUCHE</code>…), qui le transmettra ensuite aux Arduino.</li></ol>
+<p><strong>Sécurité :</strong> le robot ne bouge que tant que le bouton est maintenu ; dès qu'on relâche, l'ordre <code>STOP</code> est envoyé.</p>
+<h3 id="connexion-wi-fi">Connexion Wi-Fi</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Option</th><th scope="col">Utilisation</th></tr></thead><tbody><tr><td>La Pi se connecte au Wi-Fi existant</td><td>Pour les tests (validé : ordinateur portable + téléphone Samsung sur le même réseau)</td></tr><tr><td>La Pi crée son propre point d'accès Wi-Fi</td><td>Choix final : fonctionne partout, y compris sur l'eau</td></tr></tbody></table></div>
+<h3 id="programme-telecommande-serveur-py">Programme (<code>telecommande/serveur.py</code>)</h3>
+<ul><li>Test sur mon ordinateur portable : on ouvre sur le téléphone l'adresse affichée par le serveur (<code>http://&lt;adresse IP&gt;:8000</code>).</li><li>L'adresse IP est utilisée plutôt qu'un nom en <code>.local</code>, pas toujours reconnu sur Android.</li><li>Sur la Raspberry Pi : option <code>--picam</code> pour la Camera Module 3.</li></ul>
+<hr>
+<h2 id="5-lien-avec-le-reste-du-robot">5. Lien avec le reste du robot</h2>
+<pre tabindex="0"><code>Caméra ──► YOLO ──┐
+Micro ───► Vosk ──┼──► Raspberry Pi ──(liaison série USB)──► Arduino ──► moteurs
+Téléphone ─Wi-Fi──┘</code></pre>
+<p>La Raspberry Pi fait les calculs d'IA et reçoit les ordres du téléphone ; les Arduino reçoivent des ordres simples et pilotent les moteurs.</p>
+<hr>
+<h2 id="6-test-des-4-capteurs-ultrasons">6. Test des 4 capteurs ultrasons</h2>
+<p>Les 4 HC-SR04 (un par face du module principal) sont branchés sur <strong>une seule Arduino Uno</strong>, via une breadboard.</p>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:465px"><img width="1440" height="1920" loading="lazy" src="../assets/photos/seance3_ultrasons_branchement.jpg" alt="Les 4 capteurs ultrasons branchés sur l&#x27;Arduino Uno"></div></div></figure>
+<h3 id="branchement">Branchement</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Capteur</th><th scope="col">VCC</th><th scope="col">GND</th><th scope="col">Trig</th><th scope="col">Echo</th></tr></thead><tbody><tr><td>US1</td><td>5V</td><td>GND</td><td>D2</td><td>D3</td></tr><tr><td>US2</td><td>5V</td><td>GND</td><td>D4</td><td>D5</td></tr><tr><td>US3</td><td>5V</td><td>GND</td><td>D6</td><td>D7</td></tr><tr><td>US4</td><td>5V</td><td>GND</td><td>D8</td><td>D9</td></tr></tbody></table></div>
+<p>Les broches D0/D1 sont laissées libres (port série). Consommation ≈ 4 × 15 mA : l'USB suffit.</p>
+<h3 id="programme-code-4capteur-ultrason-4capteur-ultrason-ino">Programme (<code>code/4capteur_ultrason/4capteur_ultrason.ino</code>)</h3>
+<ul><li>La fonction <code>mesure(i)</code> envoie une impulsion de <strong>10 µs</strong> sur Trig, puis <code>pulseIn</code> mesure la durée du signal Echo (aller-retour du son).</li><li>Distance = durée × 0,0343 / 2 (vitesse du son : 0,0343 cm/µs ; on divise par 2 pour l'aller-retour).</li><li>Un <strong>timeout de 30 ms</strong> évite de bloquer le programme : sans écho, la mesure vaut 0.</li><li>Les capteurs mesurent <strong>l'un après l'autre</strong>, avec 30 ms d'écart, pour ne pas capter l'écho d'un autre capteur. Un cycle complet dure environ 0,2 s, ce qui suffit pour un robot lent.</li></ul>
+<h3 id="resultat">Résultat</h3>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:760px"><img width="922" height="664" loading="lazy" src="../assets/photos/seance3_ultrasons_test.jpg" alt="Moniteur série : distances mesurées par les 4 capteurs"></div></div></figure>
+<p>Les 4 capteurs répondent. US1 et US2 donnent des valeurs stables (≈ 8,5 et 7,4 cm). US3 renvoie parfois <strong>0</strong> (pas d'écho reçu avant le timeout) : à vérifier (câblage, ou obstacle trop loin / mal orienté).</p>
+<hr>
+<h2 id="7-test-d-impression-3d-coupes">7. Test d'impression 3D (coupes)</h2>
+<h3 id="objectif">Objectif</h3>
+<p>Imprimer seulement une <strong>tranche</strong> des pièces pour vérifier, sans imprimer tout le robot : les dimensions, l'emplacement des capteurs et l'aspect visuel.</p>
+<h3 id="pieces-imprimees">Pièces imprimées</h3>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Pièce</th><th scope="col">Coupe imprimée</th></tr></thead><tbody><tr><td>Module principal</td><td>tranche de <strong>3 cm</strong> de la <strong>face droite</strong></td></tr><tr><td>Module général</td><td><strong>face avant</strong>, tranche de <strong>1,5 cm</strong></td></tr></tbody></table></div>
+<p>Les deux pièces sont imprimées en <strong>PLA</strong> (orange). Fichiers d'impression : <code>modèle 3D/séance 3 module principal test.3mf</code> et <code>modèle 3D/séance 3 module général test.3mf</code>. Le projet PrusaSlicer contenant les deux modèles imprimés est <code>modèle 3D/séance 3 PrusaSlicer test.3mf</code>.</p>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:760px"><img width="1920" height="1440" loading="lazy" src="../assets/photos/seance3_impression_module_principal.jpg" alt="Tranche de 3 cm de la face droite du module principal (PLA)"></div></div></figure>
+<figure class="md-figure"><div class="md-row"><div class="md-img" style="--w:465px"><img width="1440" height="1920" loading="lazy" src="../assets/photos/seance3_impression_module_general.jpg" alt="Face avant de 1,5 cm du module général (PLA)"></div></div></figure>
+<h3 id="a-verifier-sur-les-tirages">À vérifier sur les tirages</h3>
+<ul><li>Les dimensions sont-elles bonnes (jeux, épaisseurs de paroi, rainures en T) ?</li><li>Les capteurs rentrent-ils dans leurs logements ?</li><li>Le rendu est-il propre à l'œil nu ?</li></ul>
+<h3 id="resultat">Résultat</h3>
+<ul><li><strong>Capteur ultrason HC-SR04</strong> : testé dans son logement, il <strong>rentre bien</strong>.</li><li>Les autres capteurs (VL53L0X, etc.), les rainures en T, les jeux et l'aspect visuel restent <strong>à tester</strong>.</li><li>Mesures en mm et corrections éventuelles du modèle Fusion 360 : à compléter.</li></ul>
+<hr>
+<h2 id="8-acces-direct-aux-fonctionnalites">8. Accès direct aux fonctionnalités</h2>
+<p>Tout se lance depuis le dossier <code>projet_ROB3/</code> (une seule installation au départ : <code>bash install.sh</code> dans <code>vision/</code> et dans <code>voix/</code>).</p>
+<h3 id="depuis-le-telephone-telecommande-detection-d-objets">Depuis le téléphone (télécommande + détection d'objets)</h3>
+<pre tabindex="0"><code>cd projet_ROB3/telecommande
+bash run.sh            # ou : bash run.sh --modules nautique</code></pre>
+<ol><li>Brancher le téléphone sur le <strong>même Wi-Fi</strong> que l'ordinateur.</li><li>Le terminal affiche l'adresse, par exemple <code>http://&lt;adresse IP&gt;:8000</code> : l'ouvrir dans le navigateur du téléphone (l'IP change selon le réseau).</li><li>Sur la page : flux caméra, boutons de direction, vitesse, caméra 0-180°, arrêt d'urgence. Le bouton <strong>détection</strong> active YOLO : les objets reconnus sont encadrés sur la vidéo et listés.</li><li>Au premier lancement sur mon ordinateur portable, autoriser l'accès à la <strong>caméra</strong> (Réglages Système &gt; Confidentialité et sécurité &gt; Caméra) pour l'application qui lance le serveur (Terminal ou Claude).</li></ol>
+<h3 id="commande-vocale-micro-de-l-ordinateur">Commande vocale (micro de l'ordinateur)</h3>
+<pre tabindex="0"><code>cd projet_ROB3/voix
+bash run.sh --serveur http://localhost:8000   # pilote la télécommande
+bash run.sh                                   # test seul, sans la télécommande</code></pre>
+<p>Les 21 phrases (avance, recule, tourne à gauche, stop, plus vite, caméra au centre, active la détection…) sont dans la partie 3. Les ordres reconnus apparaissent aussi sur la page du téléphone.</p>
+<h3 id="detection-d-objets-seule-sans-telephone">Détection d'objets seule (sans téléphone)</h3>
+<pre tabindex="0"><code>cd projet_ROB3/vision
+bash run.sh            # webcam de mon ordinateur portable ; sur la Raspberry Pi : bash run.sh --picam</code></pre>
+<p>Ne pas lancer en même temps que la télécommande : les deux utilisent la même caméra.</p>
+<hr>
+<h2 id="9-avancement">9. Avancement</h2>
+<div class="md-table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Tâche</th><th scope="col">État</th></tr></thead><tbody><tr><td>Détection d'objets YOLO sur mon ordinateur portable</td><td>Fait</td></tr><tr><td>Commande vocale Vosk sur mon ordinateur portable</td><td>Fait</td></tr><tr><td>Commande vocale alignée sur toutes les commandes du site</td><td>Fait ; testée avec la télécommande (délai à réduire, autres phrases à tester)</td></tr><tr><td>Télécommande web depuis le téléphone (test sur mon ordinateur portable)</td><td>Fait (testé sur téléphone Samsung)</td></tr><tr><td>Point d'accès Wi-Fi sur la Raspberry Pi</td><td>À faire</td></tr><tr><td>Communication Raspberry Pi → Arduino</td><td>À faire</td></tr><tr><td>Tests sur la Raspberry Pi</td><td>À faire (pièces non reçues)</td></tr><tr><td>Test des 4 capteurs ultrasons sur une Arduino</td><td>Fait (US3 renvoie parfois 0, à vérifier)</td></tr><tr><td>Impression test de coupes (module principal, module général)</td><td>Imprimé, résultats à compléter</td></tr></tbody></table></div>
+<p>--</p>
+</article>
 <nav class="pager" aria-label="Navigation entre les séances"><a href="../seance2/">← Séance 2</a><a href="../seance4/">Séance 4 →</a></nav>
 </main>
 <footer class="footer"><a href="https://youssefjemai.fr/">Youssef Jemai · site personnel</a><span>ROB3 · SÉANCE 03</span><a href="https://youssefjemai.fr/contact/">Contact ↗</a></footer>
