@@ -1,0 +1,53 @@
+{
+  "numero": 5,
+  "date": "4 décembre 2026",
+  "titre": "Faire évoluer les modules",
+  "carte": {
+    "titre": "Faire évoluer les modules",
+    "texte": "Nouvelles pièces dessinées pour le robot."
+  },
+  "intro": "Deux nouveautés prennent forme en 3D : le support mobile de la caméra et un module nautique. Le module principal est aussi agrandi pour loger les cartes.",
+  "etapes": [
+    {
+      "titre": "Revoir les dimensions",
+      "texte": "Le module principal a été élargi pour laisser plus de place aux composants."
+    },
+    {
+      "titre": "Préparer la caméra",
+      "texte": "Le support et son logement avancent pour accueillir la caméra et ses servomoteurs."
+    },
+    {
+      "titre": "Explorer une autre forme",
+      "texte": "Une configuration nautique a été dessinée. Ces nouveaux éléments restent à fabriquer et tester."
+    }
+  ],
+  "fait": [
+    "J’ai séparé le support caméra en plusieurs pièces qui fonctionnent avec deux servomoteurs.",
+    "J’ai élargi le module principal et prévu une trappe pour installer plus facilement les cartes et les câbles.",
+    "J’ai dessiné une coque et des pièces de liaison pour le module nautique."
+  ],
+  "resultat": "Les pièces existent en modèles 3D, mais la nouvelle base et le module nautique restent à fabriquer. Une première estimation indique qu’il faudra alléger l’ensemble avant de poursuivre.",
+  "suite": "Imprimer et assembler le support caméra, puis vérifier les nouvelles dimensions du module principal.",
+  "medias": [
+    {
+      "fichier": "seance5_assemblage_camera.png",
+      "legende": "Assemblage 3D du support caméra"
+    },
+    {
+      "fichier": "seance5_module_principal_alveoles.png",
+      "legende": "Nouvelle organisation des emplacements du module"
+    },
+    {
+      "fichier": "seance5_coque_bateau.png",
+      "legende": "Conception de la coque du module nautique"
+    },
+    {
+      "fichier": "seance5_support_cartes.png",
+      "legende": "Disposition prévue des cartes électroniques"
+    },
+    {
+      "fichier": "seance5_assemblage_bateau_coque.png",
+      "legende": "Le module principal posé sur sa coque"
+    }
+  ]
+}

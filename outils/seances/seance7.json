@@ -1,0 +1,54 @@
+{
+  "numero": 7,
+  "date": "11 décembre 2026",
+  "titre": "Assembler un prototype et relier les cartes",
+  "carte": {
+    "titre": "Assembler le prototype",
+    "texte": "Connexion des cartes, de l’écran et de la caméra."
+  },
+  "intro": "Un prototype en bois permet de vérifier la forme générale. La Raspberry Pi, les deux cartes Arduino, la caméra et l’écran commencent à fonctionner ensemble.",
+  "etapes": [
+    {
+      "titre": "Assembler une base",
+      "texte": "Un prototype en bois permet de voir la forme générale et l’emplacement des éléments."
+    },
+    {
+      "titre": "Relier les cartes",
+      "texte": "La Raspberry Pi communique avec les cartes Arduino ; l’écran tactile et la caméra sont en place."
+    },
+    {
+      "titre": "Tester les commandes",
+      "texte": "Le pilotage des servomoteurs depuis le téléphone fonctionne. Un élément du support caméra doit encore être corrigé."
+    }
+  ],
+  "fait": [
+    "J’ai assemblé un prototype en bois du module principal.",
+    "J’ai vérifié que la Raspberry Pi pouvait communiquer dans les deux sens avec les deux cartes Arduino.",
+    "J’ai branché l’écran tactile et la caméra à la Raspberry Pi.",
+    "J’ai commandé les servomoteurs de la caméra depuis le téléphone."
+  ],
+  "resultat": "Les cartes échangent bien des messages et l’écran tactile fonctionne. La vidéo reste fluide, à environ 30 images par seconde, avec la reconnaissance d’objets activée. Une pièce du support caméra est bien imprimée, mais ses dimensions doivent être corrigées avant de pouvoir servir.",
+  "suite": "Corriger la pièce du support caméra, poursuivre l’intégration des capteurs et vérifier les emplacements sur le prototype.",
+  "medias": [
+    {
+      "fichier": "seance7_assemblage_bois.jpg",
+      "legende": "Les pièces en bois avant l’assemblage"
+    },
+    {
+      "fichier": "seance7_prototype_assemble.jpg",
+      "legende": "Prototype en bois assemblé"
+    },
+    {
+      "fichier": "seance7_ecran.jpg",
+      "legende": "Écran tactile relié à la Raspberry Pi"
+    },
+    {
+      "fichier": "seance7_test_led_1.jpg",
+      "legende": "Essai de communication avec une carte Arduino"
+    },
+    {
+      "fichier": "seance7_support_imprime.jpg",
+      "legende": "Pièce du support caméra après impression"
+    }
+  ]
+}

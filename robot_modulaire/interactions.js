@@ -23,36 +23,8 @@ document.querySelectorAll('.gallery img, .report-photos img').forEach(image => {
   image.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
 });
 
-// Preserve original text for assistive technology while animating visual word spans.
-function addWordReveal(heading) {
-  const accessibleText = heading.innerText.replace(/\s+/g, ' ').trim();
-  heading.setAttribute('aria-label', accessibleText);
-  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-  let wordIndex = 0;
-  nodes.forEach(node => {
-    const fragment = document.createDocumentFragment();
-    node.nodeValue.split(/(\s+)/).forEach(part => {
-      if (!part) return;
-      if (/^\s+$/.test(part)) fragment.append(document.createTextNode(part));
-      else {
-        const word = document.createElement('span');
-        word.className = 'word-reveal';
-        word.setAttribute('aria-hidden', 'true');
-        word.style.setProperty('--word-delay', `${Math.min(wordIndex++, 8) * 35}ms`);
-        word.textContent = part;
-        fragment.append(word);
-      }
-    });
-    node.replaceWith(fragment);
-  });
-  heading.classList.add('words-ready');
-}
-document.querySelectorAll('.hero h1, .report > h1').forEach(addWordReveal);
-
 // Observe each step card independently. A viewport check covers deep links and fast scrolls.
-const revealTargets = document.querySelectorAll('.hero, .section-head, .model-info, .card, .photo, .story-card, .result, .report-photos, .pager, .step-card');
+const revealTargets = document.querySelectorAll('.section-head, .module, .model-info, .card, .photo, .story-card, .result, .report-photos figure, .author');
 const revealList = [...revealTargets];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const smallScreen = window.matchMedia('(max-width: 767px)').matches;
@@ -83,8 +55,17 @@ if ('IntersectionObserver' in window && !reducedMotion) {
   revealList.forEach(element => element.classList.add('is-visible'));
 }
 
-const robotHeroItems = document.querySelectorAll('.hero .eyebrow, .hero .lede, .hero .actions, .hero .stats');
-robotHeroItems.forEach((element, index) => { element.classList.add('hero-stagger'); element.style.setProperty('--stagger', `${index * 60}ms`); });
-
 const glassHeader = document.querySelector('.site-header, .bar');
 if (glassHeader) { let glassQueued = false; const updateGlass = () => { glassHeader.classList.toggle('is-scrolled', window.scrollY > 8); glassQueued = false; }; window.addEventListener('scroll', () => { if (!glassQueued) { glassQueued = true; requestAnimationFrame(updateGlass); } }, { passive: true }); updateGlass(); }
+
+// Each module animation plays once when it comes into view, then on demand.
+document.querySelectorAll('.anim-box').forEach(box => {
+  const video = box.querySelector('video');
+  const play = () => { video.currentTime = 0; video.play().catch(() => {}); };
+  box.querySelector('.replay').addEventListener('click', play);
+  if (reducedMotion || !('IntersectionObserver' in window)) return;
+  const once = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { play(); once.disconnect(); }
+  }, { threshold: 0.6 });
+  once.observe(video);
+});

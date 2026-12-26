@@ -1,0 +1,45 @@
+{
+  "numero": 2,
+  "date": "10 novembre 2026",
+  "titre": "Imaginer les premières pièces",
+  "carte": {
+    "titre": "Imaginer les premières pièces",
+    "texte": "Les premières formes du robot et de ses attaches."
+  },
+  "intro": "Cette séance pose les bases du robot : un corps principal et des pièces qui peuvent s’y fixer pour changer sa configuration.",
+  "etapes": [
+    {
+      "titre": "Dessiner le corps",
+      "texte": "J’ai commencé par la pièce qui forme la base et accueillera les éléments du robot."
+    },
+    {
+      "titre": "Imaginer l’attache",
+      "texte": "Une seconde pièce utilise deux rails en T pour relier les modules."
+    },
+    {
+      "titre": "Préparer les essais",
+      "texte": "Les modèles sont prêts à être imprimés ; l’emboîtement reste à vérifier sur des pièces réelles."
+    }
+  ],
+  "fait": [
+    "J’ai modélisé le module principal, qui accueillera les composants du robot.",
+    "J’ai conçu un petit module de liaison qui se glisse dans des rails en forme de T.",
+    "J’ai vérifié les formes et les dimensions sur ordinateur avant de passer à la fabrication."
+  ],
+  "resultat": "Les deux premiers modèles 3D sont prêts. Il reste à imprimer des morceaux de test pour vérifier que les pièces s’emboîtent correctement.",
+  "suite": "Imprimer un test d’assemblage et corriger les jeux si nécessaire.",
+  "medias": [
+    {
+      "fichier": "seance2_module_principal.png",
+      "legende": "Première forme du module principal"
+    },
+    {
+      "fichier": "seance2_module_general.png",
+      "legende": "Pièce de liaison entre les modules"
+    },
+    {
+      "fichier": "seance2_coupes_assemblage.png",
+      "legende": "Vérification du principe d’assemblage"
+    }
+  ]
+}

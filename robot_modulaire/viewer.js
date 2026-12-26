@@ -48,18 +48,18 @@ let currentView = 'face';
 const modelSize = new THREE.Vector3(190, 190, 190);
 const data = {
   'module-principal': {
-    obj: 'assets/modeles/module-principal.obj', mtl: 'assets/modeles/module-principal.mtl',
+    obj: 'assets/modeles/module-principal.obj',
     title: 'Le module principal', kind: 'LE CORPS DU ROBOT',
     description: 'C’est la base du robot. Elle est conçue pour accueillir les cartes, les capteurs, la caméra et l’écran.',
-    facts: ['Point de départ du projet', 'Prévu pour recevoir des pièces amovibles'],
+    facts: ['Première version, dessinée à la séance 2', 'Élargie depuis pour loger les cartes'],
     // The screen sits on the +X side of this model.
     front: [1, 0, 0], right: [0, 0, 1]
   },
   'module-general': {
-    obj: 'assets/modeles/module-general.obj', mtl: 'assets/modeles/module-general.mtl',
+    obj: 'assets/modeles/module-general.obj',
     title: 'La pièce de liaison', kind: 'UNE PIÈCE QUI S’ATTACHE AU CORPS',
     description: 'Cette pièce se glisse dans les rails du module principal et sert de lien avec une autre configuration.',
-    facts: ['Une première façon de relier deux pièces', 'L’ajustement doit encore être vérifié par impression'],
+    facts: ['Une première façon de relier deux pièces', 'Ses rails en T coulissent dans ceux du corps'],
     // The T rails are seen end-on from +Z.
     front: [0, 0, 1], right: [1, 0, 0]
   }
@@ -153,9 +153,6 @@ function loadModel() {
   document.querySelector('#model-facts').innerHTML = d.facts.map(item => `<li>${item}</li>`).join('');
   document.querySelector('#obj-download').href = d.obj;
   document.querySelector('#obj-download').download = d.obj.split('/').pop();
-  document.querySelector('#mtl-download').href = d.mtl;
-  document.querySelector('#mtl-download').download = d.mtl.split('/').pop();
-  document.querySelector('#mtl-download').hidden = false;
   document.querySelectorAll('[data-model]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.model === current)));
 }
 document.querySelectorAll('[data-model]').forEach(button => button.addEventListener('click', () => {

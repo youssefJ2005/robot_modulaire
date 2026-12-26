@@ -1,0 +1,50 @@
+{
+  "numero": 4,
+  "date": "24 novembre 2026",
+  "titre": "Organiser l’électronique et la caméra",
+  "carte": {
+    "titre": "Préparer la caméra",
+    "texte": "Choix des composants et idée d’un support mobile."
+  },
+  "intro": "La séance sert à répartir les composants entre les cartes du robot et à préparer une caméra qui pourra regarder dans plusieurs directions.",
+  "etapes": [
+    {
+      "titre": "Répartir les rôles",
+      "texte": "La Raspberry Pi gère la caméra et l’interface ; les cartes Arduino s’occupent des capteurs et moteurs."
+    },
+    {
+      "titre": "Dessiner le mouvement",
+      "texte": "Deux petits servomoteurs doivent orienter la caméra dans deux directions."
+    },
+    {
+      "titre": "Prévoir le pilotage",
+      "texte": "Un joystick sur le téléphone doit permettre de diriger la caméra. Les pièces sont encore à fabriquer."
+    }
+  ],
+  "fait": [
+    "J’ai organisé le rôle des cartes : la Raspberry Pi pour la caméra et l’interface, les Arduino pour les capteurs et les moteurs.",
+    "J’ai pris les mesures de plusieurs composants afin d’adapter les pièces du robot.",
+    "J’ai dessiné le principe d’un support caméra commandé par deux petits servomoteurs.",
+    "J’ai remplacé le curseur de la télécommande par un joystick à l’écran pour orienter la caméra."
+  ],
+  "resultat": "Le principe du support caméra et sa commande sont définis. Les pièces doivent encore être modélisées, fabriquées puis essayées sur le robot.",
+  "suite": "Modéliser le support et adapter le module principal à la taille des cartes et des composants.",
+  "medias": [
+    {
+      "fichier": "seance4_cablage.png",
+      "legende": "Vue d’ensemble des composants et de leur câblage"
+    },
+    {
+      "fichier": "seance4_support_camera_planche1.png",
+      "legende": "Premier plan du support caméra"
+    },
+    {
+      "fichier": "seance4_support_camera_planche2.png",
+      "legende": "Détail des pièces du support"
+    },
+    {
+      "fichier": "seance4_stick_camera.jpeg",
+      "legende": "Joystick de la télécommande pour orienter la caméra"
+    }
+  ]
+}

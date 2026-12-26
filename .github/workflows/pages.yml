@@ -25,10 +25,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Garder seulement les fichiers publics
+        run: rsync -a --exclude _site --exclude .git --exclude .github --exclude claude.md --exclude README.md --exclude outils ./ _site/
       - name: Préparer le site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Publier
         id: deployment
         uses: actions/deploy-pages@v4

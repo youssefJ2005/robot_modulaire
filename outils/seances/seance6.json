@@ -1,0 +1,49 @@
+{
+  "numero": 6,
+  "date": "4 décembre 2026",
+  "titre": "Imprimer les pièces et faire bouger la caméra",
+  "carte": {
+    "titre": "Imprimer et tester",
+    "texte": "Premiers essais des pièces et de la caméra."
+  },
+  "intro": "J’ai imprimé les premières pièces du support caméra, testé les servomoteurs et commencé à utiliser la Raspberry Pi.",
+  "etapes": [
+    {
+      "titre": "Passer du dessin à l’impression",
+      "texte": "Les premières pièces du support caméra ont été fabriquées."
+    },
+    {
+      "titre": "Essayer les moteurs",
+      "texte": "Les servomoteurs ont répondu aux commandes lors des tests."
+    },
+    {
+      "titre": "Repérer ce qu’il faut corriger",
+      "texte": "Une pièce s’emboîte encore mal et le pilotage depuis le site reste à relier au robot."
+    }
+  ],
+  "fait": [
+    "J’ai corrigé et réimprimé certaines pièces après avoir constaté que des trous ne convenaient pas.",
+    "J’ai fait tourner les deux servomoteurs pour vérifier les mouvements de la caméra.",
+    "J’ai installé les outils nécessaires sur la Raspberry Pi et démarré la télécommande sur cette carte."
+  ],
+  "resultat": "Les servomoteurs bougent pendant le test et la télécommande s’ouvre depuis un téléphone. À cette étape, les consignes envoyées par le site ne font pas encore bouger les servomoteurs du montage réel.",
+  "suite": "Corriger la pièce qui s’emboîte encore mal et relier la commande du site aux servomoteurs installés.",
+  "medias": [
+    {
+      "fichier": "seance5_impression_camera.jpg",
+      "legende": "Pièces du support caméra après impression"
+    },
+    {
+      "fichier": "seance6_test_servos.mp4",
+      "legende": "Premier essai des servomoteurs (vidéo)"
+    },
+    {
+      "fichier": "seance5_support_corrige.png",
+      "legende": "Support caméra corrigé"
+    },
+    {
+      "fichier": "seance5_branchement_servos.jpg",
+      "legende": "Branchement des servomoteurs pour le test"
+    }
+  ]
+}

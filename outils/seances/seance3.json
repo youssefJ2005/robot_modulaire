@@ -1,0 +1,76 @@
+{
+  "numero": 3,
+  "date": "17 novembre 2026",
+  "titre": "Essayer la vision, la voix et les capteurs",
+  "carte": {
+    "titre": "Vision, voix et capteurs",
+    "texte": "Essais pour voir, écouter et mesurer les distances."
+  },
+  "intro": "J’ai commencé à tester comment le robot pourrait voir des objets, comprendre quelques commandes et être piloté depuis un téléphone.",
+  "etapes": [
+    {
+      "titre": "Faire voir le robot",
+      "texte": "La caméra et un premier système de reconnaissance d’objets ont été essayés."
+    },
+    {
+      "titre": "Ajouter des commandes",
+      "texte": "Une page de pilotage sur téléphone et une commande vocale ont été préparées."
+    },
+    {
+      "titre": "Mesurer les obstacles",
+      "texte": "Quatre capteurs à ultrasons ont été branchés. Les premiers essais ont révélé des mesures parfois irrégulières."
+    }
+  ],
+  "fait": [
+    "J’ai essayé la reconnaissance d’objets avec la caméra et la commande vocale avec un microphone.",
+    "J’ai préparé une page de télécommande utilisable depuis un téléphone.",
+    "J’ai branché quatre capteurs à ultrasons sur une carte Arduino pour mesurer la distance aux obstacles.",
+    "J’ai imprimé de petits morceaux des pièces pour vérifier leur forme et le logement des capteurs."
+  ],
+  "resultat": "La reconnaissance d’objets fonctionne pendant les essais sur ordinateur. Les capteurs répondent, mais l’un d’eux renvoie parfois une mesure vide. Certaines commandes vocales arrivent avec un délai.",
+  "suite": "Poursuivre les essais sur les composants du robot et corriger les retards et mesures irrégulières.",
+  "medias": [
+    {
+      "fichier": "seance3_yolo_telecommande.jpeg",
+      "legende": "Reconnaissance d’objets sur la télécommande (visages masqués)",
+      "masquer": [
+        [
+          160,
+          435,
+          262,
+          565
+        ],
+        [
+          278,
+          458,
+          348,
+          565
+        ],
+        [
+          576,
+          155,
+          674,
+          295
+        ],
+        [
+          943,
+          402,
+          1052,
+          592
+        ]
+      ]
+    },
+    {
+      "fichier": "seance3_ultrasons_branchement.jpeg",
+      "legende": "Branchement des capteurs à ultrasons"
+    },
+    {
+      "fichier": "seance3_impression_module_principal.jpeg",
+      "legende": "Premier morceau imprimé du module principal"
+    },
+    {
+      "fichier": "seance3_impression_module_general.jpeg",
+      "legende": "Essai imprimé de la pièce de liaison"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#252525">
+<meta name="description" content="{{INTRO}}">
+<title>Séance {{N}} — {{TITRE}} | Robot modulaire ROB3</title>
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Séance {{N}} — {{TITRE}}">
+<meta property="og:description" content="{{INTRO}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{APERCU}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icone.svg">
+<link rel="stylesheet" href="../site.css">
+<script defer src="../interactions.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="bar"><a class="logo" href="../">ROB3 <span>LE ROBOT MODULAIRE</span></a><nav aria-label="Navigation principale"><a href="../#robot">Le robot</a><a href="../#modeles">3D</a><a href="../#seances">Séances</a><a class="nav-large" href="../#photos">Photos</a><a href="https://youssefjemai.fr/">Youssef</a></nav></header>
+<main id="contenu" class="report">
+<a class="back" href="../#seances">← Toutes les séances</a>
+<p class="eyebrow">SÉANCE {{NN}} · {{DATE}}</p>
+<h1>{{TITRE}}</h1>
+<p class="lede">{{INTRO}}</p>
+<nav class="session-nav" aria-label="Choisir une séance"><span>Séances</span>{{FIL}}</nav>
+<section class="session-steps" aria-label="Les étapes de la séance"><div class="steps-heading"><span class="eyebrow">LE FIL DE LA SÉANCE</span></div><div class="step-grid">
+{{ETAPES}}
+</div></section>
+<div class="story-grid"><section class="story-card"><h2>Ce que j’ai fait</h2><ul>{{FAIT}}</ul></section><section class="story-card"><h2>Le résultat</h2><p>{{RESULTAT}}</p></section></div>
+<aside class="result"><strong>La suite</strong><p>{{SUITE}}</p></aside>
+<section class="report-photos" aria-label="Photos de la séance">
+{{MEDIAS}}
+</section>
+<nav class="pager" aria-label="Navigation entre les séances">{{AVANT}}{{APRES}}</nav>
+</main>
+<footer class="footer"><a href="https://youssefjemai.fr/">Youssef Jemai · site personnel</a><span>ROB3 · SÉANCE {{NN}}</span><a href="https://youssefjemai.fr/contact/">Contact ↗</a></footer>
+</body>
+</html>
