@@ -141,7 +141,7 @@ def versionner(texte):
     """Ajoute une empreinte aux styles et scripts pour éviter les anciennes versions en cache."""
     def marque(m):
         return f'{m[1]}?v={hashlib.md5((RACINE / m[2]).read_bytes()).hexdigest()[:8]}"'
-    return re.sub(r'("(?:\.\./)?((?:site\.css|interactions\.js|viewer\.js)))(?:\?v=\w+)?"', marque, texte)
+    return re.sub(r'("(?:\.\./)?((?:site\.css|interactions\.js|viewer\.js|robot3d\.js)))(?:\?v=\w+)?"', marque, texte)
 
 
 def remplacer(texte, balise, contenu):

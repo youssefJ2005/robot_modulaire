@@ -8,7 +8,7 @@ const hint = document.querySelector('.viewer-hint');
 const HINT = matchMedia('(pointer: coarse)').matches ? 'Glisser pour tourner · Pincer pour zoomer' : 'Glisser pour tourner · Cliquer puis molette pour zoomer';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#353535');
+scene.background = new THREE.Color('#383632');
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 5000);
 let renderer;
 try {
@@ -32,13 +32,13 @@ controls.enablePan = false;
 controls.minDistance = 150;
 controls.maxDistance = 900;
 controls.dampingFactor = 0.075;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2));
+scene.add(new THREE.HemisphereLight(0xf0eeea, 0x49453f, 2));
 for (const [position, intensity] of [[[250, 300, 250], 2.3], [[-250, 160, -180], 1.3]]) {
-  const light = new THREE.DirectionalLight(0xffffff, intensity);
+  const light = new THREE.DirectionalLight(0xf0eeea, intensity);
   light.position.set(...position);
   scene.add(light);
 }
-const grid = new THREE.GridHelper(500, 25, 0x444444, 0x252525);
+const grid = new THREE.GridHelper(500, 25, 0x49453f, 0x272523);
 grid.position.y = -80;
 scene.add(grid);
 const group = new THREE.Group();
@@ -129,7 +129,7 @@ function loadModel() {
   new OBJLoader().load(d.obj, object => {
     if (requested !== current) return;
     object.traverse(item => {
-      if (item.isMesh) item.material = new THREE.MeshStandardMaterial({ color: 0xbdbdbd, metalness: 0.12, roughness: 0.68, side: THREE.DoubleSide });
+      if (item.isMesh) item.material = new THREE.MeshStandardMaterial({ color: 0xc5bfb5, metalness: 0.12, roughness: 0.68, side: THREE.DoubleSide });
     });
     // The OBJ files use Z as the vertical axis.
     object.rotation.x = -Math.PI / 2;

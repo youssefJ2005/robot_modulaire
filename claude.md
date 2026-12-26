@@ -18,7 +18,10 @@
 - Ne pas inventer de détails biographiques. Les faits publics disponibles : étudiant en robotique à Polytech Nice Sophia, Université Côte d’Azur; projet ROB3 individuel.
 
 ## Interface
-- Palette gris charbon et niveaux de gris plus clairs; éviter un fond noir presque pur.
+- Palette graphite chaud : niveaux de gris teintés chaud (fond #2c2a26 / #272523, texte ivoire, pas de blanc pur) et un seul accent sable #d9c7a6 pour l’action principale et la sélection; éviter un fond noir presque pur.
+- Boutons et icônes : coins continus G2 (`corner-shape: squircle`, repli en arrondi classique).
+- Robot 3D de l’accueil (`robot_modulaire/robot3d.js`) : le robot assemblé remplace la photo du haut (gardée en secours sans WebGL), puis se sépare ; chaque bloc `.piece-band` (corps, liaison, caméra) montre une pièce. Les textes de ces blocs reprennent ceux de la visionneuse et de l’accueil ; ne pas y inventer de faits.
+- Fond 3D du site personnel : `python3 outils/nuage.py` écrit `outils/fond3d.bin`, à copier dans le site personnel si le modèle change.
 - Garder les photos dans leurs couleurs d’origine.
 - Dans la visionneuse 3D, la vue Face du module principal montre le côté où se pose l’écran; celle de la pièce de liaison montre les rails en T. Proposer aussi Dessus et Droite, puis laisser rotation et zoom libres.
 - Pages de séance : sommaire repliable, boutons pour changer de séance, photos agrandies au clic. Photos toujours entières, jamais recadrées.

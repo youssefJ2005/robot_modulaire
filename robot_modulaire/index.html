@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#252525">
+<meta name="theme-color" content="#272523">
 <meta name="description" content="Un robot mobile à modules interchangeables : une base commune, puis des roues pour le sol ou une coque pour l’eau. Projet étudiant de Youssef Jemai, Polytech Nice Sophia.">
 <title>Robot modulaire ROB3 — un projet de Youssef Jemai</title>
 <link rel="canonical" href="https://rob.youssefjemai.fr/robot_modulaire/">
@@ -15,10 +15,11 @@
 <meta property="og:image" content="https://rob.youssefjemai.fr/robot_modulaire/assets/photos/seance7_prototype_assemble.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg">
-<link rel="stylesheet" href="site.css?v=e9953137">
+<link rel="stylesheet" href="site.css?v=76f17b24">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.179.1/examples/jsm/"}}</script>
-<script type="module" src="viewer.js?v=c84bb5d8"></script>
+<script type="module" src="viewer.js?v=177b0340"></script>
 <script defer src="interactions.js?v=7eb27bfc"></script>
+<script type="module" src="robot3d.js?v=446ea9f1"></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -26,6 +27,7 @@
 <main id="contenu">
 <section class="hero wrap"><div class="hero-text"><p class="eyebrow">PROJET ÉTUDIANT · POLYTECH NICE SOPHIA · 2026-2027</p><h1>Un robot, plusieurs façons <em>d’avancer.</em></h1><p class="lede">Je construis un robot mobile qui change de module comme on assemble des briques : des roues pour rouler, une coque pour naviguer. Le corps, l’électronique et le logiciel restent les mêmes.</p><div class="actions"><a class="button primary" href="#robot">Découvrir le robot ↓</a><!-- DERNIERE --><a class="button" href="seance7/">Lire la dernière séance →</a><!-- /DERNIERE --></div></div>
 <figure class="hero-photo"><img width="1125" height="1100" fetchpriority="high" src="assets/photos/seance7_prototype_assemble.jpg" alt="Prototype en bois du module principal, posé sur une table"><figcaption>Le prototype en bois du module principal, décembre 2026</figcaption></figure></section>
+<section class="piece-band wrap" data-piece="corps" aria-labelledby="piece-corps"><div class="piece-text"><p class="eyebrow">LE CORPS DU ROBOT</p><h2 id="piece-corps">Le module principal</h2><p>C’est la base du robot. Elle est conçue pour accueillir les cartes, les capteurs, la caméra et l’écran.</p><ul class="piece-facts"><li>Première version, dessinée à la séance 2</li><li>Élargie depuis pour loger les cartes</li></ul></div><div class="piece-stage" aria-hidden="true"></div></section>
 <section class="section wrap" id="robot"><div class="section-head"><div><p class="eyebrow">01 · LE ROBOT</p><h2>Une base, deux façons de se déplacer.</h2></div><p>Les modules se glissent dans des rails en forme de T. Un seul module de déplacement est monté à la fois.</p></div>
 <div class="modules">
 <article class="module"><img width="1200" height="950" loading="lazy" src="assets/photos/seance5_camera_sur_module.jpg" alt="Modèle 3D du module principal avec sa caméra sur le dessus"><div><p class="eyebrow">LE CORPS</p><h3>Module principal</h3><p>Il contient la batterie, les cartes électroniques, les capteurs et l’écran. Une caméra orientable est fixée sur le dessus.</p></div></article>
@@ -37,6 +39,7 @@
 <ul class="features"><li><strong>Voir</strong><span>Reconnaître des objets et des personnes avec sa caméra.</span></li><li><strong>Écouter</strong><span>Obéir à des commandes vocales en français, sans Internet.</span></li><li><strong>Se repérer</strong><span>Mesurer les distances autour de lui pour éviter les obstacles.</span></li><li><strong>Obéir à distance</strong><span>Se piloter depuis un téléphone, avec la vidéo en direct.</span></li><li><strong>Se reconnaître</strong><span>Identifier le module attaché et adapter sa conduite.</span></li><li><strong>Rester léger</strong><span>Moins de 3 kg et au moins 30 minutes d’autonomie.</span></li></ul>
 <details class="how"><summary>Comment ça marche à l’intérieur ?</summary><p>Une <strong>Raspberry Pi 5</strong>, un petit ordinateur, s’occupe de l’image, de la voix, de l’écran et de la télécommande. Elle envoie des ordres simples à deux cartes <strong>Arduino</strong> : l’une gère les moteurs, l’autre les capteurs et l’orientation de la caméra.</p></details>
 </section>
+<section class="piece-band wrap inverse" data-piece="liaison" aria-labelledby="piece-liaison"><div class="piece-text"><p class="eyebrow">UNE PIÈCE QUI S’ATTACHE AU CORPS</p><h2 id="piece-liaison">La pièce de liaison</h2><p>Cette pièce se glisse dans les rails du module principal et sert de lien avec une autre configuration.</p><ul class="piece-facts"><li>Une première façon de relier deux pièces</li><li>Ses rails en T coulissent dans ceux du corps</li></ul></div><div class="piece-stage" aria-hidden="true"></div></section>
 <section class="section wrap" id="avancement"><div class="section-head"><div><p class="eyebrow">02 · AVANCEMENT</p><h2>Où en est le robot ?</h2></div><p>Le robot n’est pas encore terminé. <!-- MAJ -->Mis à jour après la séance 7, le 11 décembre 2026.<!-- /MAJ --></p></div><ul class="progress-list">
 <li><span class="badge ok">Réussi</span><div><h3>Prototype en bois</h3><p>Le module principal est découpé et assemblé à taille réelle.</p></div></li>
 <li><span class="badge ok">Réussi</span><div><h3>Dialogue entre les cartes</h3><p>La Raspberry Pi et les deux cartes Arduino échangent des messages dans les deux sens.</p></div></li>
@@ -47,6 +50,7 @@
 <li><span class="badge todo">À faire</span><div><h3>Module roues</h3><p>Les moteurs sont choisis ; la pièce qui les accueille reste à dessiner.</p></div></li>
 <li><span class="badge todo">À faire</span><div><h3>Module nautique</h3><p>La coque est dessinée en 3D ; elle reste à fabriquer et à essayer sur l’eau.</p></div></li>
 </ul></section>
+<section class="piece-band wrap" data-piece="camera" aria-labelledby="piece-camera"><div class="piece-text"><p class="eyebrow">SUR LE DESSUS</p><h2 id="piece-camera">La caméra orientable</h2><p>Une caméra orientable est fixée sur le dessus. Elle s’oriente depuis un téléphone. Le support est imprimé et testé ; une pièce doit être refaite aux bonnes dimensions.</p><ul class="piece-facts"><li><b>1</b>Support d’arbre (servo 1)</li><li><b>2</b>Fourche</li><li><b>3</b>Palonnier (servo 2)</li><li><b>4</b>Berceau</li></ul></div><div class="piece-stage" aria-hidden="true"></div></section>
 <section class="section wrap" id="modeles"><div class="section-head"><div><p class="eyebrow">03 · MODÈLES 3D</p><h2>Tourner autour des pièces.</h2></div><p>Glissez sur la pièce pour la faire tourner. Pour zoomer, pincez l’écran ou cliquez sur la pièce puis utilisez la molette.</p></div><div class="viewer-grid"><div><div class="viewer-shell" id="viewer-shell"><div class="viewer-ui"><div class="view-buttons" role="group" aria-label="Choisir un angle de vue"><button class="view-button" data-view="face" type="button" aria-pressed="true">Face</button><button class="view-button" data-view="top" type="button" aria-pressed="false">Dessus</button><button class="view-button" data-view="right" type="button" aria-pressed="false">Droite</button></div><button id="fullscreen" type="button">Plein écran</button></div><div class="viewer" id="viewer" role="group" aria-label="Modèle 3D interactif"><span class="viewer-label">LE MODULE PRINCIPAL · VUE DE FACE</span><span class="viewer-hint" role="status">Chargement du modèle 3D…</span></div></div><div class="model-tabs" role="group" aria-label="Choisir un modèle"><button type="button" data-model="module-principal" aria-pressed="true">Corps principal</button><button type="button" data-model="module-general" aria-pressed="false">Pièce de liaison</button></div></div><aside class="model-info"><p class="eyebrow" id="model-kind">LE CORPS DU ROBOT</p><h3 id="model-title">Le module principal</h3><p id="model-description">C’est la base du robot. Elle est conçue pour accueillir les cartes, les capteurs, la caméra et l’écran.</p><ul id="model-facts"><li>Première version, dessinée à la séance 2</li><li>Élargie depuis pour loger les cartes</li></ul><div class="downloads"><a id="obj-download" href="assets/modeles/module-principal.obj" download>Télécharger ce modèle 3D ↓</a></div></aside></div></section>
 <section class="section wrap" id="seances"><div class="section-head"><div><p class="eyebrow">04 · CARNET DE BORD · <!-- NOMBRE -->6 séances<!-- /NOMBRE --></p><h2>Le projet, séance après séance.</h2></div><p>Chaque page reprend mon rapport de séance : objectif, essais, résultats et problèmes rencontrés. J’étais absent à la séance 1.</p></div><div class="cards"><!-- CARTES -->
 <div class="card card-next"><span class="num">SÉANCE 08 · À VENIR</span><h3>La prochaine étape</h3><p>Corriger la pièce du support caméra, poursuivre l’intégration des capteurs et vérifier les emplacements sur le prototype.</p></div>
