@@ -1,4 +1,5 @@
 [
+  {"date": "28 décembre 2026", "texte": "Le programme qui reconnaît le module attaché et commande les roues ou les hélices est écrit et vérifié en simulation."},
   {"date": "19 décembre 2026", "texte": "Pièces commandées : moteurs des roues, batterie et lecteurs RFID pour reconnaître les modules."},
   {"date": "11 décembre 2026", "texte": "L’écran tactile et la caméra fonctionnent sur la Raspberry Pi ; la caméra s’oriente depuis un téléphone."},
   {"date": "8 décembre 2026", "texte": "Le prototype en bois du module principal est assemblé."}

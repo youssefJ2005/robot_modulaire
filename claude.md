@@ -51,6 +51,7 @@
 - **`projet_ROB3/` n’est jamais modifié pour le site** : le générateur copie les médias, il n’écrit que dans `site_robot_modulaire/`.
 
 ## Historique
+- 28/12 : nouvelles animations des modules (affiches `assets/module-*.jpg` extraites des vidéos par `generer.py`), choix du module, étapes de reconnaissance, bilan de l’avancement calculé d’après les étiquettes de l’accueil ; la carte de la prochaine séance indique « EN COURS » si son rapport existe.
 - 28/12 : « Dernières avancées » sur l’accueil (`outils/avancement.json`).
 - 26/12 : pages de séance refaites à partir des rapports `.md` (`outils/rendu.py`) ; galeries sans recadrage.
 - 26/12 : accueil refait (photo du prototype, trois modules animés, fonctions, avancement, auteur) ; pages de séance générées depuis des fiches ; visages masqués, vidéo de classe retirée ; images allégées ; `claude.md`, `README.md` et `outils/` ne sont plus servis en ligne.

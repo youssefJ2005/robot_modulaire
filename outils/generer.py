@@ -30,7 +30,7 @@ VIDE = 'À REMPLIR'
 # Images utilisées par la page d'accueil, en plus de celles des séances.
 ACCUEIL = ['seance7_prototype_assemble.jpg', 'seance7_assemblage_bois.jpg', 'seance5_impression_camera.jpg', 'seance7_ecran.jpg',
            'seance3_ultrasons_branchement.jpeg', 'seance3_impression_module_principal.jpeg', 'seance5_branchement_servos.jpg',
-           'seance5_support_cartes.png', 'seance5_camera_sur_module.png', 'seance7_video_module_roulant.png', 'seance7_video_module_flottant.png']
+           'seance5_support_cartes.png', 'seance5_camera_sur_module.png']
 ANIMATIONS = {'roues.mp4': 'module-roues.mp4', 'nautique.mp4': 'module-nautique.mp4'}
 
 # Passages adaptés pour la version publique ; le rapport d'origine n'est pas modifié.
@@ -141,7 +141,7 @@ def versionner(texte):
     """Ajoute une empreinte aux styles et scripts pour éviter les anciennes versions en cache."""
     def marque(m):
         return f'{m[1]}?v={hashlib.md5((RACINE / m[2]).read_bytes()).hexdigest()[:8]}"'
-    return re.sub(r'("(?:\.\./)?((?:site\.css|interactions\.js|viewer\.js|robot3d\.js)))(?:\?v=\w+)?"', marque, texte)
+    return re.sub(r'("(?:\.\./)?((?:site\.css|interactions\.js|viewer\.js|robot3d\.js|assets/module-\w+\.(?:mp4|jpg))))(?:\?v=\w+)?"', marque, texte)
 
 
 def remplacer(texte, balise, contenu):
@@ -160,12 +160,18 @@ def accueil(toutes):
         f'<h3>{e(s["carte"]["titre"])}</h3><p>{e(s["carte"]["texte"])}</p>'
         f'<span class="card-action">Découvrir cette séance <span aria-hidden="true">→</span></span></a>'
         for s in reversed(toutes))
-    suivante = (f'<div class="card card-next"><span class="num">SÉANCE {toutes[-1]["numero"] + 1:02} · À VENIR</span>'
+    n = toutes[-1]['numero'] + 1
+    etat = 'EN COURS' if (PROJET / 'rapport_hébdomadaire' / f'séance_{n}(en cours).md').exists() else 'À VENIR'
+    suivante = (f'<div class="card card-next"><span class="num">SÉANCE {n:02} · {etat}</span>'
                 f'<h3>La prochaine étape</h3><p>{e(toutes[-1]["suite"])}</p></div>')
     t = remplacer(t, 'CARTES', '\n' + suivante + '\n' + cartes + '\n')
     t = remplacer(t, 'NOMBRE', f'{len(toutes)} séances')
     t = remplacer(t, 'DERNIERE', f'<a class="button" href="seance{toutes[-1]["numero"]}/">Lire la dernière séance →</a>')
     nouvelles = json.loads((SITE / 'outils' / 'avancement.json').read_text())
+    nb = [t.count(f'class="badge {k}"') for k in ('ok', 'wip', 'todo')]
+    t = remplacer(t, 'BILAN', '<div class="bilan"><div class="bilan-barre" aria-hidden="true">' + ''.join(
+        f'<i class="{k}" style="flex:{v}"></i>' for k, v in zip(('ok', 'wip', 'todo'), nb) if v)
+        + f'</div><p>{nb[0]} parties réussies · {nb[1]} en cours · {nb[2]} à faire</p></div>')
     t = remplacer(t, 'MAJ', f'Mis à jour le {e(nouvelles[0]["date"])}.')
     t = remplacer(t, 'NOUVELLES', ''.join(
         f'<li><span>{e(x["date"])}</span><p>{e(x["texte"])}</p></li>' for x in nouvelles[:4]))
@@ -216,7 +222,11 @@ def generer():
     for source, nom in ANIMATIONS.items():
         origine = PROJET / 'videos_attachements' / 'videos' / source
         if origine.exists():
-            shutil.copyfile(origine, RACINE / 'assets' / nom)
+            video = RACINE / 'assets' / nom
+            if not video.exists() or video.stat().st_mtime < origine.stat().st_mtime:
+                ffmpeg('-i', origine, '-an', '-map_metadata', '-1', '-c:v', 'libx264', '-preset', 'slow', '-crf', '25',
+                       '-pix_fmt', 'yuv420p', '-movflags', '+faststart', video)
+                ffmpeg('-sseof', '-0.2', '-i', video, '-frames:v', '1', '-q:v', '3', video.with_suffix('.jpg'))
     gardes = {nom for paire in utilises for nom in paire}
     for f in PHOTOS.iterdir():
         if f.name not in gardes:

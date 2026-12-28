@@ -165,7 +165,7 @@ async function start() {
       look.lerp(pointer, Math.min(dt * 2.5, 1));
     }
     const s = blend();
-    canvas.style.opacity = s.show.toFixed(3);
+    canvas.style.opacity = (s.show ** 4).toFixed(3); // s'efface vite derrière les textes
     callouts.forEach(el => { el.style.opacity = (s.camWeight * s.show).toFixed(3); });
     if (s.show > .005) {
       // Écartement : la caméra monte, ses pièces s'espacent, le palonnier sort sur le côté.

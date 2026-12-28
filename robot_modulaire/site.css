@@ -144,3 +144,26 @@ h1,h2,h3{font-weight:600}
 /* Dernières avancées */
 .news-title{margin-top:8px}.news{list-style:none;margin:0;padding:0}.news li{display:grid;grid-template-columns:190px 1fr;gap:20px;border-top:1px solid var(--line);padding:14px 0}.news span{color:var(--muted);font-size:15px}.news p{margin:0}
 @media(max-width:767px){.news li{grid-template-columns:1fr;gap:2px}}
+
+/* Choix du module, reconnaissance et bilan */
+.config-tabs{margin:0 0 14px}.config-tabs[hidden],.config[hidden]{display:none}
+.config{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.config+.config{margin-top:14px}
+.config video{display:block;width:100%;height:100%;aspect-ratio:5/3;object-fit:cover;background:#0b0f14}
+.config-text{padding:28px 30px;align-self:center}
+.config-text h3{font-size:30px;line-height:1.15;margin:4px 0 10px}
+.config-text>p:not(.eyebrow){margin:0;color:#e3dfd9}
+.config .replay{top:auto;bottom:12px;right:12px}
+.recon{list-style:none;counter-reset:etape;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
+.recon li{counter-increment:etape;border-top:2px solid var(--accent);padding:16px 0 8px}
+.recon li::before{content:counter(etape);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--on-accent);font:500 13px 'DM Mono',monospace;margin-bottom:10px}
+.recon strong{display:block;font-size:18px;line-height:1.35}
+.recon span{color:#e3dfd9;font-size:15px}
+.bilan{margin:0 0 22px}.bilan p{margin:10px 0 0;color:var(--muted);font-size:15px}
+.bilan-barre{display:flex;gap:4px;height:10px}
+.bilan-barre i{border-radius:5px}.bilan-barre .ok{background:var(--accent)}.bilan-barre .wip{background:#857c6f}.bilan-barre .todo{border:1px dashed #938a7d}
+.bar nav a[aria-current="true"]{color:var(--accent);text-decoration:underline;text-underline-offset:7px}
+@media(max-width:900px){.config{grid-template-columns:1fr}.config-text{padding:22px 20px 24px}.recon{grid-template-columns:1fr 1fr;gap:12px 24px}}
+@media(max-width:520px){.recon{grid-template-columns:1fr}}
+.bar,.bar.is-scrolled{background:#272523f7}
+@media(max-width:900px){.config .anim-box{display:grid}.config .replay{position:static;margin:12px 20px 0;justify-self:start}.config-text{padding-top:16px}}

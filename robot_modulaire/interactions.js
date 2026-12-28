@@ -58,14 +58,38 @@ if ('IntersectionObserver' in window && !reducedMotion) {
 const glassHeader = document.querySelector('.site-header, .bar');
 if (glassHeader) { let glassQueued = false; const updateGlass = () => { glassHeader.classList.toggle('is-scrolled', window.scrollY > 8); glassQueued = false; }; window.addEventListener('scroll', () => { if (!glassQueued) { glassQueued = true; requestAnimationFrame(updateGlass); } }, { passive: true }); updateGlass(); }
 
-// Each module animation plays once when it comes into view, then on demand.
+// Animations des modules : jouées une fois à l'écran, puis à la demande.
+const playAnim = box => { const video = box.querySelector('video'); video.currentTime = 0; video.play().catch(() => {}); };
 document.querySelectorAll('.anim-box').forEach(box => {
-  const video = box.querySelector('video');
-  const play = () => { video.currentTime = 0; video.play().catch(() => {}); };
-  box.querySelector('.replay').addEventListener('click', play);
+  box.querySelector('.replay').addEventListener('click', () => playAnim(box));
   if (reducedMotion || !('IntersectionObserver' in window)) return;
   const once = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) { play(); once.disconnect(); }
+    if (entry.isIntersecting) { playAnim(box); once.disconnect(); }
   }, { threshold: 0.6 });
-  once.observe(video);
+  once.observe(box);
 });
+
+// Un seul module affiché à la fois ; sans JavaScript, les deux restent visibles.
+const configTabs = document.querySelector('.config-tabs');
+if (configTabs) {
+  const show = name => {
+    configTabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.config === name)));
+    document.querySelectorAll('.config').forEach(panel => {
+      panel.hidden = panel.id !== `config-${name}`;
+      if (panel.hidden) panel.querySelector('video').pause();
+    });
+  };
+  configTabs.hidden = false;
+  configTabs.addEventListener('click', event => { const button = event.target.closest('button'); if (button) show(button.dataset.config); });
+  show('roues');
+}
+
+// Section en cours de lecture soulignée dans le menu.
+const navLinks = [...document.querySelectorAll('.bar nav a[href^="#"]')];
+if (navLinks.length && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+    const link = navLinks.find(a => a.hash === `#${entry.target.id}`);
+    if (entry.isIntersecting) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  navLinks.forEach(a => { const section = document.querySelector(a.hash); if (section) seen.observe(section); });
+}
