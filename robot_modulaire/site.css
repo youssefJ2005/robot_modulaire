@@ -141,3 +141,6 @@ h1,h2,h3{font-weight:600}
 .robot3d-pret .piece-stage{display:block}
 .callout{position:fixed;left:0;top:0;z-index:1;pointer-events:none;opacity:0}
 @media(max-width:767px){.piece-band{grid-template-columns:1fr;gap:16px;min-height:0}.piece-band.inverse .piece-text{order:0}.piece-stage{aspect-ratio:auto;height:56vh}}
+/* Dernières avancées */
+.news-title{margin-top:8px}.news{list-style:none;margin:0;padding:0}.news li{display:grid;grid-template-columns:190px 1fr;gap:20px;border-top:1px solid var(--line);padding:14px 0}.news span{color:var(--muted);font-size:15px}.news p{margin:0}
+@media(max-width:767px){.news li{grid-template-columns:1fr;gap:2px}}

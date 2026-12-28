@@ -165,7 +165,10 @@ def accueil(toutes):
     t = remplacer(t, 'CARTES', '\n' + suivante + '\n' + cartes + '\n')
     t = remplacer(t, 'NOMBRE', f'{len(toutes)} séances')
     t = remplacer(t, 'DERNIERE', f'<a class="button" href="seance{toutes[-1]["numero"]}/">Lire la dernière séance →</a>')
-    t = remplacer(t, 'MAJ', f'Mis à jour après la séance {toutes[-1]["numero"]}, le {e(toutes[-1]["date"])}.')
+    nouvelles = json.loads((SITE / 'outils' / 'avancement.json').read_text())
+    t = remplacer(t, 'MAJ', f'Mis à jour le {e(nouvelles[0]["date"])}.')
+    t = remplacer(t, 'NOUVELLES', ''.join(
+        f'<li><span>{e(x["date"])}</span><p>{e(x["texte"])}</p></li>' for x in nouvelles[:4]))
     fichier.write_text(versionner(t))
 
 
